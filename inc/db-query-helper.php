@@ -315,8 +315,8 @@ class DB_Query_Helper {
 	 *
 	 * @global wpdb $wpdb WordPress database abstraction object.
 	 *
-	 * @param string|string[] $post_status One or multiple post statuses to filter by.
-	 * @param string          $date        Upper limit for post_date (format: 'Y-m-d H:i:s').
+	 * @param string|string[] $filter_status One or multiple post statuses to filter by.
+	 * @param string          $filter_date   Upper limit for post_date (format: 'Y-m-d H:i:s').
 	 *
 	 * @return array List of matching posts with ID, meta_value, and post_author.
 	 */
@@ -364,7 +364,7 @@ class DB_Query_Helper {
 
 		$emails = array();
 		foreach ($user_query->results as $user) {
-			$emails[ $user->ID ] = $user->user_email;
+			$emails[ $user->ID ] = sanitize_email( $user->user_email );
 		}
 		return $emails;
 	}

@@ -260,7 +260,7 @@ class Create_Sip extends Form_Validation {
 	 * This creates the $this->sip_data array as well as the $this->upload_folder_info array.
 	 */
 	private function create_sip_data() {
-		$archive = get_the_terms($this->archival_id, 'archive');
+		$archive = get_the_terms($this->archival_id, Archival_Custom_Posts::ARCHIVE_CUSTOM_TAX_SLUG);
 		$selected_institution  = '';
 		$institution_reference = '';
 		// retrieve the values from the archive-taxonomy. Only needed when there are multiple institutions stored on the same CAP.
@@ -352,6 +352,7 @@ class Create_Sip extends Form_Validation {
 			$blocking_time = $archival_blocking_time; // something like "10" for 10 years.
 			$blocked_until = date('d.m.Y', strtotime($this->archival->post_date) + ($archival_blocking_time * 31536000));
 		}
+		$collection_history = esc_html( get_post_meta($this->archival->ID, '_archival_upload_purpose', true) );
 
 		$files          = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($this->content_dir, RecursiveDirectoryIterator::SKIP_DOTS), RecursiveIteratorIterator::SELF_FIRST);
 		$file_groups    = array();
@@ -412,12 +413,6 @@ class Create_Sip extends Form_Validation {
 
 		$file_list = $this->create_file_list( $structure );
 
-		$upload_purpose     = esc_html( get_post_meta($this->archival->ID, '_archival_upload_purpose', true) );
-		$collection_history = $upload_purpose;
-		// fix typo for older entries. todo: remove before shipping!
-		if ( $upload_purpose && 'Allgemeine Vor- oder Nachlass' === $upload_purpose ) {
-			$collection_history = 'Allgemeiner Vor- oder Nachlass';
-		}
 		$this->sip_data = array(
 			'id'                        => esc_html( $this->archival->ID ),
 			'archival_numeration'       => '',

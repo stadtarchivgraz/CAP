@@ -3,7 +3,7 @@ defined( 'ABSPATH' ) || exit;
 
 class Import_Mapping_DB_Table {
 	private const STARG_DB_TABLE_NAME           = 'starg_mapping_for_import';
-	private const STARG_DB_TABLE_VERSION        = '1.0.1';
+	private const STARG_DB_TABLE_VERSION        = 1;
 	private const STARG_TABLE_COL_ID            = 'id';
 	private const STARG_TABLE_COL_INST_ID       = 'institution_id';
 	private const STARG_TABLE_COL_MAPPING       = 'mapping';

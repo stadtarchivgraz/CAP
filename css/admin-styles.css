@@ -1,0 +1,84 @@
+.sip .tag {
+	display: inline-block;
+    max-width: calc( 100% - 20px );
+    padding: .25rem .5rem;
+    border: 1px solid transparent;
+    border-radius: .2rem;
+    overflow: hidden;
+    word-wrap: normal;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+.sip .tag.is-light {
+    background-color: lightgray;
+}
+.sip .tag.is-light.is-success {
+    background-color: #effaf5;
+    color: #257953;
+}
+.sip .tag.is-outlined.is-success {
+    background-color: transparent;
+    border-color: hsl(153, 53%, 53%);
+    box-shadow: none;
+    color: hsl(153, 53%, 53%);
+}
+.sip .tag.is-light.is-danger {
+    background-color: #feecf0;
+    color: #cc0f35;
+}
+.sip .tag.is-outlined.is-danger {
+    background-color: transparent;
+    border-color: hsl(348, 86%, 61%);
+    box-shadow: none;
+    color: hsl(348, 86%, 61%);
+}
+.sip .tag.is-light.is-warning {
+    background-color: #fffaeb;
+    color: #946c00;
+}
+.sip .tag.is-outlined.is-warning {
+    background-color: transparent;
+    border-color: hsl(44, 100%, 77%);
+    box-shadow: none;
+    color: hsl(44, 100%, 77%);
+}
+
+.starg-mapping-page .description {
+    background-color: #fff;
+    padding: .25rem .75rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #c3c4c7;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+}
+.starg-mapping-page .description .header {
+    display: flex;
+    align-items:center;
+}
+.starg-mapping-page .description p {
+    font-size: 1rem;
+}
+.starg-mapping-page td span {
+    display: inline-block;
+    margin-top: .25rem;
+}
+.starg-mapping-page #static-fields label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .25rem;
+}
+.starg-mapping-page td {
+    vertical-align: middle;
+}
+.starg-mapping-page td input[type="text"] {
+    width: 100%;
+}
+.starg-mapping-page .widefat .starg-actions {
+    vertical-align: middle;
+    width: 20%;
+}
+.starg-mapping-page .col-id {
+    width: 25%;
+}
+.starg-mapping-page .col-order {
+    width: 20%;
+}

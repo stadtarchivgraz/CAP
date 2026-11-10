@@ -18,7 +18,7 @@ class Starg_Admin_Pages {
 	 */
 	public static function starg_add_statistics_page() {
 		add_submenu_page(
-			'edit.php?post_type=archival',
+			'edit.php?post_type=' . Archival_Custom_Posts::ARCHIVAL_POST_TYPE_SLUG,
 			esc_html__( 'Statistics', 'sip' ),
 			esc_html__( 'Statistics', 'sip' ),
 			'edit_others_pages',
@@ -32,7 +32,7 @@ class Starg_Admin_Pages {
 	 */
 	public static function starg_add_import_mapping_page() {
 		add_submenu_page(
-			'edit.php?post_type=archival',
+			'edit.php?post_type=' . Archival_Custom_Posts::ARCHIVAL_POST_TYPE_SLUG,
 			esc_html__( 'Import mapping', 'sip' ),
 			esc_html__( 'Import mapping', 'sip' ),
 			'edit_others_pages',
@@ -50,7 +50,7 @@ class Starg_Admin_Pages {
 			$export_statistics->display_notification();
 		}
 		?>
-		<div class="wrap">
+		<div class="wrap sip">
 			<h1 class="wp-heading-inline" style="margin-bottom:16px;"><?php esc_html_e( 'Statistics', 'sip' ); ?></h1>
 			<hr class="wp-header-end">
 			<?php
@@ -200,7 +200,7 @@ class Starg_Admin_Pages {
 			$archive_name = '<strong>' . $archive->name . '</strong>';
 		}
 		?>
-		<div class="wrap starg-mapping-page">
+		<div class="wrap starg-mapping-page sip">
 			<h1 class="wp-heading-inline" style="margin-bottom:16px;"><?php esc_html_e( 'Create your own import file', 'sip' ); ?></h1>
 			<div class="description">
 				<?php // translators: %s: The name of the current archive/institution. ?>

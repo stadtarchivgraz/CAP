@@ -10047,6 +10047,10 @@ html.is-clipped,
   padding-bottom: 16px;
   flex: 0 0 100%;
 }
+.sip .content dd ul {
+  margin: 0;
+  list-style: none;
+}
 @media screen and (min-width: 769px), print {
   .sip .content dl dd {
     padding-left: calc(2 * var(--global--spacing-horizontal));
@@ -10094,6 +10098,10 @@ html.is-clipped,
 
 body .bp-wrap {
   z-index: 1001;
+}
+
+.sip [hidden] {
+  display: none !important;
 }
 
 /* .sip .tagify__input {
