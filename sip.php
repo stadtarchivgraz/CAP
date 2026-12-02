@@ -288,8 +288,15 @@ class Starg_Sip_Plugin {
 
 		Starg_Template_Handling::starg_tab_rewrites();
 
+		// Create database tables for the "import-mapping" functionality.
 		require_once( STARG_SIP_PLUGIN_BASE_DIR . 'inc/db/import-mapping.php' );
 		Import_Mapping_DB_Table::create_db_table();
+
+		// Create database tables for the "delegated-access" functionality.
+		require_once( STARG_SIP_PLUGIN_BASE_DIR . 'inc/db/delegated-access.php');
+		Delegated_Access_DB_Table::create_db_table();
+		require_once( STARG_SIP_PLUGIN_BASE_DIR . 'inc/db/delegated-access-files.php');
+		Delegated_Access_Files_DB_Table::create_db_table();
 
 		// Clear the permalinks after the post type has been registered.
 		flush_rewrite_rules();

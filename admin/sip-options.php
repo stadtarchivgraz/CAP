@@ -18,10 +18,11 @@ function starg_get_plugin_options_admin_url() {
  * Creates the general settings backend page for the CAP-plugin.
  */
 function starg_attach_general_plugin_settings() {
-	$application_fields   = starg_get_application_setting_fields();
-	$login_fields         = starg_get_login_setting_fields();
-	$email_fields         = starg_get_email_setting_fields();
-	$debug_logging_fields = starg_get_debug_logging_setting_fields();
+	$application_fields      = starg_get_application_setting_fields();
+	$login_fields            = starg_get_login_setting_fields();
+	$email_fields            = starg_get_email_setting_fields();
+	$debug_logging_fields    = starg_get_debug_logging_setting_fields();
+	$delegated_access_fields = starg_get_delegated_access_setting_fields();
 
 	// todo: this might be a problem! first of all we're in a plugin. but more important: what if the theme also uses "carbon fields" and adds 'theme_options'...
 	Container::make('theme_options', esc_html__('General options', 'sip'))
@@ -29,7 +30,8 @@ function starg_attach_general_plugin_settings() {
 		->add_tab( esc_html__( 'Application', 'sip' ), $application_fields )
 		->add_tab( esc_html__( 'Information Texts', 'sip' ), $login_fields )
 		->add_tab( esc_html__( 'Email settings', 'sip' ), $email_fields )
-		->add_tab( esc_html__( 'Logging settings', 'sip' ), $debug_logging_fields );
+		->add_tab( esc_html__( 'Logging settings', 'sip' ), $debug_logging_fields )
+		->add_tab( esc_html__( 'Delegated Access', 'sip' ), $delegated_access_fields );
 }
 add_action( 'carbon_fields_register_fields', 'starg_attach_general_plugin_settings' );
 
@@ -316,6 +318,32 @@ function starg_get_debug_logging_setting_fields() : array {
 	);
 
 	return $debug_logging_fields;
+}
+
+function starg_get_delegated_access_setting_fields(): array {
+	$sip_archive_languages = starg_get_enabled_languages();
+	$form_fields = array();
+
+	foreach ( $sip_archive_languages as $language ) {
+		$language = str_replace( 'sip-', '', $language );
+		$form_fields[] = Field::make( 'rich_text', 'sip_right_transfer_text_delegated_access_legal_entity_' . strtolower( $language ), esc_html__('Right Transfer Text for legal entities', 'sip') .  ' - ' . starg_get_human_readable_language( $language ) )
+			->set_help_text( esc_html__( 'Defines the text displayed to users regarding the transfer of rights.
+The content should provide information about the donation agreement between the users, the rights holder and the website and clearly explain the legal terms of the transfer.', 'sip' ) );
+		$form_fields[] = Field::make( 'rich_text', 'sip_right_transfer_text_delegated_access_natural_person_' . strtolower( $language ), esc_html__('Right Transfer Text for natural person', 'sip') .  ' - ' . starg_get_human_readable_language( $language ) )
+			->set_help_text( esc_html__( 'Defines the text displayed to users regarding the transfer of rights.
+The content should provide information about the donation agreement between the users, the rights holder and the website and clearly explain the legal terms of the transfer.', 'sip' ) );
+	}
+
+	$delegated_access_fields = array(
+		// Field::make( 'checkbox', 'sip_delegated_access_enabled', esc_html__( 'Enable delegated access', 'sip' ) )
+		// 	->set_default_value( 'yes' ),
+		Field::make( 'file', 'sip_letter_of_attorney_draft_legal_entity', esc_html__( 'Letter of attorney (Draft - legal entity)', 'sip' ) )
+			->set_type( array( 'doc' => 'application/msword', 'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ) ),
+		Field::make( 'file', 'sip_letter_of_attorney_draft_natural_person', esc_html__( 'Letter of attorney (Draft - natural person)', 'sip' ) )
+			->set_type( array( 'doc' => 'application/msword', 'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', ) ),
+	);
+
+	return array_merge( $delegated_access_fields, $form_fields );
 }
 
 /**

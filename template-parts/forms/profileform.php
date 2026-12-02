@@ -331,6 +331,22 @@ $edit_archival_url = starg_get_the_edit_archival_page_url();
 		</div>
 	</form>
 
+
+	<?php
+	try {
+		require_once( STARG_SIP_PLUGIN_BASE_DIR . 'inc/form-validation/delegated-access.class.php' );
+		$delegated_access = new Delegated_Access();
+		$delegated_access->process_delegated_access_form();
+		$delegated_access->display_notification();
+		$delegated_access->render_form( $delegated_access );
+	} catch ( Throwable $e ) {
+		$logging = apply_filters( 'starg/logging', null );
+		if ( $logging instanceof Starg_Logging ) {
+			$logging->create_log_entry( $e->getMessage() );
+		}
+	}
+	?>
+
 	<form class="content" action="" method="post">
 		<input type="hidden" name="<?php echo $update_user_password->form_name_key; ?>" value="<?php echo $update_user_password->form_name; ?>" aria-hidden="true" />
 		<input type="hidden" name="starg_form_post_id" value="<?php the_ID(); ?>" aria-hidden="true" />
