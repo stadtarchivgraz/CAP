@@ -60,6 +60,10 @@ class Starg_Sip_Plugin {
 
 		require_once( STARG_SIP_PLUGIN_BASE_DIR . "admin/sip-options.php" );
 		require_once( STARG_SIP_PLUGIN_BASE_DIR . "admin/sip-meta.php" );
+
+		require_once( STARG_SIP_PLUGIN_BASE_DIR . "inc/cron-job-helper.php" );
+		Cron_Job_Helper::init();
+
 		if ( is_admin() ) {
 			add_action( 'admin_enqueue_scripts', array( 'Starg_Sip_Plugin', 'load_admin_assets' ) );
 
@@ -339,10 +343,8 @@ class Starg_Sip_Plugin {
 		// Clear the permalinks to remove our post type's rules from the database.
 		flush_rewrite_rules();
 
-		$timestamp = wp_next_scheduled('archival_delete_cron_event');
-		if ($timestamp) {
-			wp_unschedule_event($timestamp, 'archival_delete_cron_event');
-		}
+		wp_clear_scheduled_hook( 'archival_delete_cron_event' );
+		wp_clear_scheduled_hook( 'starg_update_delegated_access_status' );
 	}
 
 }

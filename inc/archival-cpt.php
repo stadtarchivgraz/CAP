@@ -308,6 +308,7 @@ class Archival_Custom_Posts {
 		$defaults['purpose']     = esc_html__('Upload Purpose', 'sip');
 		$defaults['user']        = esc_html__('User', 'sip');
 		$defaults['numeration']  = esc_html__('Numeration', 'sip');
+		$defaults['power_of_attorney']  = esc_html__('Power of attorney', 'sip');
 
 		$defaults = array_merge( $defaults, $defaults_temp );
 		return $defaults;
@@ -352,6 +353,27 @@ class Archival_Custom_Posts {
 
 		if ( $column_name === 'numeration' ) {
 			echo esc_attr( get_post_meta( $post_id, '_archival_numeration', true ) );
+		}
+
+		$delegated_access_id = absint( get_post_meta( $post_id, '_archival_delegated_access', true ) );
+		if ( $column_name === 'power_of_attorney' && $delegated_access_id ) {
+			require_once( STARG_SIP_PLUGIN_BASE_DIR . 'inc/form-validation/delegated-access.class.php');
+			$delegated_access_entry = Delegated_Access::get_entry_by_id( $delegated_access_id, false );
+			if ( $delegated_access_entry ) {
+				$power_of_attorney_url  = Delegated_Access::get_file_url( absint( $delegated_access_entry->delegated_access_id ) );
+				$da_admin_url = add_query_arg( array(
+					'post_type' => Archival_Custom_Posts::ARCHIVAL_POST_TYPE_SLUG,
+					'page'    => Starg_Sip_Plugin::DELEGATED_ACCESS_ADMIN_PAGE,
+				), admin_url( 'edit.php' ) );
+				$admin_link = '<a href="' . esc_url( $da_admin_url ) . '">' . $delegated_access_entry->delegator_last_name . ', ' . $delegated_access_entry->delegator_first_name . '</a>';
+
+				$delegated_access_html = '<ul style="margin-top:0;margin-bottom:0;">';
+				$delegated_access_html .= isset( $delegated_access_entry->organization ) ? '<li>' . isset( $delegated_access_entry->organization ) . '</li>' : '';
+				$delegated_access_html .= '<li>' . $admin_link . '</li>';
+				$delegated_access_html .= '<li><a href="' . esc_url( $power_of_attorney_url ) . '">' . $delegated_access_entry->filename . '</a></li>';
+				$delegated_access_html .= '</ul>';
+				echo $delegated_access_html;
+			}
 		}
 	}
 

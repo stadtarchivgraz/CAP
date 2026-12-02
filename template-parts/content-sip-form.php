@@ -34,6 +34,7 @@ $archival_originator_last_name = $sip_upload_form->get_form_value( 'archival_ori
 $archival_description          = $sip_upload_form->get_form_value( 'archival_description' );
 $archival_from                 = $sip_upload_form->get_form_value( 'archival_single_date' );
 $archival_to                   = $sip_upload_form->get_form_value( 'archival_single_date_end', $sip_upload_form->get_form_value( 'archival_to' ) );
+$delegated_access_entries      = $sip_upload_form->get_delegated_access_entries();
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class('sip'); ?>>
@@ -62,12 +63,13 @@ $archival_to                   = $sip_upload_form->get_form_value( 'archival_sin
 			}
 			?>
 			<form action="" method="post" class="mt-4">
-				<input type="hidden" name="<?php echo $sip_upload_form->form_name_key; ?>" value="<?php echo $sip_upload_form->form_name; ?>" aria-hidden="true" />
+				<input type="hidden" name="<?php echo esc_attr( $sip_upload_form->form_name_key ); ?>" value="<?php echo esc_attr( $sip_upload_form->form_name ); ?>" aria-hidden="true" />
 				<input type="hidden" name="starg_form_post_id" value="<?php the_ID(); ?>" aria-hidden="true" />
-				<?php wp_nonce_field( $sip_upload_form->nonce_action, $sip_upload_form->nonce_key, false ); ?>
+				<?php wp_nonce_field( esc_attr( $sip_upload_form->nonce_action ), esc_attr( $sip_upload_form->nonce_key ), false ); ?>
 
-				<div class="columns">
-					<div class="column is-one-third">
+				<div class="columns is-multiline">
+					<?php $column_width = ( $delegated_access_entries ) ? 'is-half' : 'is-one-third'; ?>
+					<div class="column <?php echo $column_width; ?>">
 						<div class="field">
 							<label for="archival-title" class="label"><?php esc_html_e('Title', 'sip'); ?>*</label>
 							<p class="control">
@@ -77,7 +79,41 @@ $archival_to                   = $sip_upload_form->get_form_value( 'archival_sin
 							<p id="archival-title_count" class="help"><span><?php echo strlen($archival_title); ?></span> | <?php esc_html_e('Maximum 100 characters.', 'sip'); ?></p>
 						</div>
 					</div>
-					<div class="column is-one-third">
+
+					<?php
+					if ( $delegated_access_entries ) :
+						$selected_access_id = $sip_upload_form->get_form_value( 'archival_delegated_access' );
+						?>
+						<div class="column is-half">
+							<div class="field">
+								<label for="archival-delegated-access" class="label"><?php esc_html_e('Power of attorney', 'sip'); ?></label>
+								<div class="control mb-0">
+									<div class="select is-fullwidth">
+										<select id="archival-delegated-access" name="archival_delegated_access" required
+											class="js-conditional-input" aria-describedby="archival-delegated-access-help-text"
+											style="line-height:1;padding-top:11px;padding-bottom:11px;height:auto;border-radius:0;">
+											<option value="0" data-right-transfer="private" <?php selected( $selected_access_id, 0 ); ?>>
+												<?php esc_attr_e( 'None', 'sip' ); ?>
+											</option>
+											<?php
+											/** @var array{id:int,user_id:int,person_type:Delegated_Access_Person_Type,organization_name:string,delegator_first_name:string,delegator_last_name:string,status:Delegated_Access_Status,delegated_access_id:int} $single_entry */
+											foreach ( $delegated_access_entries as $single_entry ) :
+												$display_val = ( $single_entry['organization_name'] ) ? $single_entry['organization_name'] : $single_entry['delegator_first_name'] . ' ' . $single_entry['delegator_last_name'];
+												?>
+												<option value="<?php echo esc_attr($single_entry['id']); ?>" data-right-transfer="<?php echo esc_attr( $single_entry['person_type'] ); ?>"
+													<?php selected( $selected_access_id, $single_entry['id'] ); ?>>
+													<?php echo esc_attr( $display_val ); ?>
+												</option>
+											<?php endforeach; ?>
+										</select>
+									</div>
+								</div>
+								<p id="archival-delegated-access-help-text" class="help"><?php esc_html_e( 'Select an organization or a person for whom you are submitting these files.', 'sip' ); ?></p>
+							</div>
+						</div>
+					<?php endif; ?>
+
+					<div class="column <?php echo $column_width; ?>">
 						<div class="field">
 							<label for="archival-originator" class="label"><?php esc_html_e('Originator first name', 'sip'); ?>*</label>
 							<p class="control">
@@ -86,7 +122,7 @@ $archival_to                   = $sip_upload_form->get_form_value( 'archival_sin
 							<p id="archival-originator-help-text" class="help"><?php esc_html_e('If you are not the originator (creator) of the uploaded file, please enter the first name of the originator here. This may be a person, institution, or organization and is used for proper attribution of rights.', 'sip'); ?></p>
 						</div>
 					</div>
-					<div class="column is-one-third">
+					<div class="column <?php echo $column_width; ?>">
 						<div class="field">
 							<label for="archival-originator-last-name" class="label"><?php esc_html_e('Originator last name', 'sip'); ?></label>
 							<p class="control">
@@ -96,7 +132,7 @@ $archival_to                   = $sip_upload_form->get_form_value( 'archival_sin
 						</div>
 					</div>
 				</div>
-				
+
 				<div class="field">
 					<label for="archival-description" class="label"><?php esc_html_e('Description', 'sip'); ?>*</label>
 					<p class="control">
@@ -265,10 +301,14 @@ $archival_to                   = $sip_upload_form->get_form_value( 'archival_sin
 				<?php endforeach; ?>
 
 				<div class="field">
-					<label class="checkbox">
+					<label class="checkbox js-conditional-container">
 						<input id="archival_right_transfer" type="checkbox" name="archival_right_transfer" value="yes" required <?php checked( esc_attr( $sip_upload_form->get_form_value( 'archival_right_transfer' ) ), 'yes' ); ?>>
 						<?php // todo: maybe add some default text? ?>
-						<?php echo wp_kses_post(get_option('_sip_right_transfer_text_' . $current_locale)); ?>
+						<span data-right-transfer="private"><?php echo wp_kses_post(get_option('_sip_right_transfer_text_' . $current_locale)); ?></span>
+						<?php if ( $delegated_access_entries ) : ?>
+							<span data-right-transfer="legal_entity"><?php echo wp_kses_post(get_option('_sip_right_transfer_text_delegated_access_legal_entity_' . $current_locale)); ?></span>
+							<span data-right-transfer="natural_person"><?php echo wp_kses_post(get_option('_sip_right_transfer_text_delegated_access_natural_person_' . $current_locale)); ?></span>
+						<?php endif; ?>
 					</label>
 				</div>
 
@@ -444,6 +484,35 @@ $archival_to                   = $sip_upload_form->get_form_value( 'archival_sin
 						tagifyInput.setAttribute('aria-labelledby', 'archival-tags-label');
 
 						tagify.addTags(<?php echo json_encode($archival_tags_list_names); ?>);
+
+						<?php if ( $delegated_access_entries ) : ?>
+							// change the right-transfer checkbox based on the delegated access select.
+							let conditionalInput     = document.querySelectorAll( '.js-conditional-input' );
+							let conditionalContainer = document.querySelector( '.js-conditional-container' );
+							let rightsText           = conditionalContainer.querySelectorAll( 'span' );
+
+							conditionalInput.forEach( (singleInput) => {
+								rightsText.forEach( (element) => {
+									if ( singleInput.options[singleInput.selectedIndex].dataset.rightTransfer === element.dataset.rightTransfer ) {
+										element.classList.remove( 'is-hidden' );
+									} else {
+										element.classList.add( 'is-hidden' );
+									}
+								});
+								singleInput.addEventListener( 'change', (e) => {
+									conditionalContainer.querySelector( 'input[type="checkbox"]' ).checked = false;
+									let personType = e.target.options[ e.target.selectedIndex ].dataset.rightTransfer;
+
+									rightsText.forEach( (element) => {
+										if ( personType === element.dataset.rightTransfer ) {
+											element.classList.remove( 'is-hidden' );
+										} else {
+											element.classList.add( 'is-hidden' );
+										}
+									});
+								});
+							});
+						<?php endif; ?>
 					});
 
 					/**

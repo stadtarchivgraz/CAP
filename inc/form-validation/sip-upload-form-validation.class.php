@@ -11,10 +11,19 @@ class Sip_Upload_Form_Validation extends Form_Validation {
 	private string $sip_folder_id;
 	private int $archival_id;
 
+	/**
+	 * @var array{id:int,user_id:int,person_type:Delegated_Access_Person_Type,organization_name:string,delegator_first_name:string,delegator_last_name:string,delegator_email:string,status:Delegated_Access_Status}
+	 */
+	private array $delegated_access_entries;
+
+
 	public function __construct() {
 		// if viewing an existing archival record/sip.
 		$this->sip_folder_id = ( isset( $_GET['sipFolder'] ) ) ? sanitize_text_field( $_GET['sipFolder'] ) : '';
 		$this->archival_id   = DB_Query_Helper::starg_get_archival_id_by_sip_folder( $this->sip_folder_id ) ?? 0;
+
+		$this->delegated_access_entries = $this->get_all_delegated_access_entries();
+
 	}
 
 	/**
@@ -148,6 +157,10 @@ class Sip_Upload_Form_Validation extends Form_Validation {
 			$post_data['meta_input']['_archival_sip_folder'] = $this->sip_folder_id;
 		}
 
+		if ( $this->user_input['archival_delegated_access'] ) {
+			$post_data['meta_input']['_archival_delegated_access'] = $this->user_input[ 'archival_delegated_access' ];
+		}
+
 		// create the new post for the uploaded archival. if post was created, redirect to the archival page, else show error message.
 		$post_id = wp_insert_post( $post_data );
 		if ( ! $post_id || is_wp_error( $post_id ) ) {
@@ -163,12 +176,16 @@ class Sip_Upload_Form_Validation extends Form_Validation {
 		// only send the notification on submit_archival. (not on save_draft or save_archival)
 		if ( 'submit_archival' === $this->user_input['save_sip'] ) {
 			$this->notify_user( $current_user_id, $orig_author_id, $user_archive, $post_id );
+			$this->notify_delegator( $current_user_id, $orig_author_id, $user_archive, $post_id );
 		}
 
 		// used to create the permalink for the edit page for SIP archival records.
 		$url = starg_get_the_archival_page_template_url( $post_id );
-		wp_safe_redirect( $url );
-		exit;
+		if ( wp_safe_redirect( $url ) ) {
+			exit;
+		}
+
+		return true;
 	}
 
 	/**
@@ -272,6 +289,102 @@ Thank you for your contribution.', 'sip' ), $author_name );
 		$this->send_email_notification( $message_to_author, $subject, $author_email );
 	}
 
+	private function notify_delegator( int $current_user_id, int $orig_author_id, int $user_archive, int $post_id = 0 ): bool {
+		if ( ! carbon_get_theme_option( 'sip_notifications_enabled' ) ) { return false; }
+		if ( ! $this->user_input['archival_delegated_access'] ) { return false; }
+
+		$delegated_access_entry = array();
+		foreach ( $this->delegated_access_entries as $single_entry ) {
+			if ( $this->user_input['archival_delegated_access'] === $single_entry['id'] ) {
+				$delegated_access_entry = $single_entry;
+				break;
+			}
+			return false;
+		}
+
+		$delegator = $delegated_access_entry['delegator_first_name'] . ' ' . $delegated_access_entry['delegator_last_name'];
+
+		if ( $orig_author_id !== $current_user_id ) {
+			$author = get_user_by( 'ID', $orig_author_id );
+		} else {
+			$author = get_user_by( 'ID', $current_user_id );
+		}
+		$author_name  = $author->display_name;
+
+		// translators: %1$s: Username. %2$s: Name of an other user. %3$s: URL of the current website.
+		$email_msg = sprintf( esc_html__( 'Dear %1$s,
+
+we would like to inform you that %2$s has submitted new files on your behalf to %3$s.
+
+If you have authorized the person named to submit documents on your behalf, no further action is required.
+
+If you have not granted power of attorney to the person named, please contact us immediately. This will allow us to review the matter and take appropriate action if necessary.
+
+Thank you for your cooperation.', 'sip' ), esc_html( $delegator ), esc_html( $author_name ), esc_url( get_home_url() ) );
+		$email_subject = esc_html__( 'A power of attorney was used to submit new files', 'sip' );
+		return $this->send_email_notification( $email_msg, $email_subject, sanitize_email( $delegated_access_entry['delegator_email'] ) );
+	}
+
+	/**
+	 * @return array{id:int,user_id:int,organization_name:string,delegator_first_name:string,delegator_last_name:string,status:Delegated_Access_Status}
+	 */
+	public function get_delegated_access_entries(): array {
+		return $this->delegated_access_entries;
+	}
+
+	/**
+	 * @return array{id:int,user_id:int,person_type:Delegated_Access_Person_Type,organization_name:string,delegator_first_name:string,delegator_last_name:string,delegator_email:string,status:Delegated_Access_Status}
+	 */
+	private function get_all_delegated_access_entries(): array {
+		require_once( STARG_SIP_PLUGIN_BASE_DIR . 'inc/db/delegated-access.php');
+		global $wpdb;
+
+		$table_name                         = $wpdb->prefix . Delegated_Access_DB_Table::get_table_name();
+		$col_id                             = Delegated_Access_DB_Table::get_col_slug_id();
+		$col_user_id                        = Delegated_Access_DB_Table::get_col_slug_user_id();
+		$col_person_type                    = Delegated_Access_DB_Table::get_col_slug_person_type();
+		$col_organization_name              = Delegated_Access_DB_Table::get_col_slug_organization();
+		$col_delegator_first_name           = Delegated_Access_DB_Table::get_col_slug_delegator_first_name();
+		$col_delegator_last_name            = Delegated_Access_DB_Table::get_col_slug_delegator_last_name();
+		$col_delegator_email                = Delegated_Access_DB_Table::get_col_slug_delegator_email();
+		$col_status                         = Delegated_Access_DB_Table::get_col_slug_status();
+		$col_delegator_date_of_birth        = Delegated_Access_DB_Table::get_col_slug_delegator_date_of_birth();
+		$col_delegator_role_in_organization = Delegated_Access_DB_Table::get_col_slug_delegator_role_in_organization();
+		$col_organization_id                = Delegated_Access_DB_Table::get_col_slug_organization_id();
+		$col_valid_from                     = Delegated_Access_DB_Table::get_col_slug_valid_from();
+		$col_valid_until                    = Delegated_Access_DB_Table::get_col_slug_valid_until();
+
+		// current user may be an editor!!
+		// Therefore we need to check if there is a post saved in the DB for the uploaded files.
+		// If we have a valid post-id, we use the post_author-id to retrieve the data for the delegated access.
+		$author_id = get_current_user_id();
+		$valid_archival_id = DB_Query_Helper::starg_get_archival_id_by_sip_folder( $this->sip_folder_id );
+		if ( $valid_archival_id ) {
+			$author_id = (int) get_post_field( 'post_author', $valid_archival_id );
+		}
+
+		$query = "SELECT
+			da.{$col_id},
+			da.{$col_user_id},
+			da.{$col_person_type},
+			da.{$col_organization_name},
+			da.{$col_delegator_first_name},
+			da.{$col_delegator_last_name},
+			da.{$col_delegator_email},
+			da.{$col_status},
+			da.{$col_delegator_date_of_birth},
+			da.{$col_delegator_role_in_organization},
+			da.{$col_organization_id},
+			da.{$col_valid_from},
+			da.{$col_valid_until}
+			FROM {$table_name} AS da
+			WHERE da.{$col_user_id} = %d AND da.{$col_status} = %s";
+		$sql = $wpdb->prepare( $query, $author_id, Delegated_Access_Status::ACTIVE->value );
+		$results = $wpdb->get_results( $sql, ARRAY_A );
+
+		return ( $results ) ? $results : array();
+	}
+
 	/**
 	 * Retrieves the archival ID of the current SIP.
 	 */
@@ -369,6 +482,7 @@ Thank you for your contribution.', 'sip' ), $author_name );
 			'archival_single_date'          => 'sanitize_text_field',
 			'archival_single_date_end'      => 'sanitize_text_field',
 			'archival_date_range'           => 'starg_sanitize_array',
+			'archival_delegated_access'     => 'sanitize_text_field',
 			'save_sip'                      => 'sanitize_text_field', // should be either save_draft, save_archival or submit_archival!
 		);
 	}

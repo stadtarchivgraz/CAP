@@ -62,7 +62,14 @@ $sip_archival_actions->process_sip_archival_actions();
 			$date_from            = esc_html( get_post_meta($archival_id, '_archival_from', true) );
 			$date_to              = esc_html( get_post_meta($archival_id, '_archival_to', true) );
 			$upload_purpose       = esc_html( get_post_meta($archival_id, '_archival_upload_purpose', true) );
-			$blocking_time        = esc_html( get_post_meta($archival_id, '_archival_blocking_time', true ))
+			$blocking_time        = esc_html( get_post_meta($archival_id, '_archival_blocking_time', true ));
+
+			$delegated_access_id  = esc_html( get_post_meta($archival_id, '_archival_delegated_access', true) );
+			$delegated_access_html = '';
+			if ( $delegated_access_id ) {
+				require_once( STARG_SIP_PLUGIN_BASE_DIR . 'inc/form-validation/delegated-access.class.php');
+				$delegated_access_html = Delegated_Access::get_delegated_access_html_by_id( $delegated_access_id );
+			}
 			?>
 
 			<dl>
@@ -79,6 +86,10 @@ $sip_archival_actions->process_sip_archival_actions();
 				<dd><?php echo $originator ?: esc_html__('unknown', 'sip'); ?></dd>
 				<dt><?php esc_html_e('Date/Time', 'sip'); ?></dt>
 				<dd><?php echo $date_from; ?><?php echo ( $date_to ) ? ' &mdash; ' . $date_to : ''; ?></dd>
+				<?php if ( $delegated_access_id ) : ?>
+					<dt><?php esc_html_e('Power of attorney', 'sip'); ?></dt>
+					<dd><?php echo ( $delegated_access_id && $delegated_access_html ) ? wp_kses_post( $delegated_access_html ) : ''; ?></dd>
+				<?php endif; ?>
 				<dt><?php esc_html_e('Upload Purpose', 'sip'); ?></dt>
 				<dd><?php echo $upload_purpose; ?></dd>
 				<?php if ( $blocking_time ) : ?>
