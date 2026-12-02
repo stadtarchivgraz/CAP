@@ -123,7 +123,8 @@ $archival_to                   = $sip_upload_form->get_form_value( 'archival_sin
 						<div class="field">
 							<label for="archival-single-date" class="label"><?php esc_html_e('Date/time (for a precise time)', 'sip'); ?></label>
 							<p class="control">
-								<input id="archival-single-date" name="archival_single_date" type="datetime-local" value="<?php echo ($archival_from) ?: ''; ?>" aria-describedby="archival-single-date-help-text" class="input">
+								<input id="archival-single-date" name="archival_single_date" type="datetime-local" value="<?php echo ($archival_from) ?: ''; ?>"
+									max="<?php echo date( 'Y-m-d' ); ?>" aria-describedby="archival-single-date-help-text" class="input">
 							</p>
 							<p id="archival-single-date-help-text" class="help"><?php esc_html_e( 'Enter the date and, if applicable, the time when the uploaded files were created. This refers to the creation time of the content, not the upload date.', 'sip' ); ?></p>
 						</div>
@@ -132,7 +133,8 @@ $archival_to                   = $sip_upload_form->get_form_value( 'archival_sin
 						<div class="field">
 							<label for="archival-single-date-end" class="label"><?php esc_html_e('End date/Time (for a precise time period)', 'sip'); ?></label>
 							<p class="control">
-								<input id="archival-single-date-end" name="archival_single_date_end" type="datetime-local" value="<?php echo ($archival_to) ?: ''; ?>" aria-describedby="archival-single-date-end-help-text" class="input">
+								<input id="archival-single-date-end" name="archival_single_date_end" type="datetime-local" value="<?php echo ($archival_to) ?: ''; ?>"
+									max="<?php echo date( 'Y-m-d' ); ?>" aria-describedby="archival-single-date-end-help-text" class="input">
 							</p>
 							<p id="archival-single-date-end-help-text" class="help"><?php esc_html_e( 'Enter the end date and, if applicable, the time when the uploaded files were created. This refers to the creation time of the content, not the upload date.', 'sip' ); ?></p>
 						</div>

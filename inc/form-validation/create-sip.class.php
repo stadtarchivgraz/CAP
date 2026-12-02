@@ -354,10 +354,16 @@ class Create_Sip extends Form_Validation {
 		}
 		$collection_history = esc_html( get_post_meta($this->archival->ID, '_archival_upload_purpose', true) );
 
-		$files          = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($this->content_dir, RecursiveDirectoryIterator::SKIP_DOTS), RecursiveIteratorIterator::SELF_FIRST);
-		$file_groups    = array();
-		$file_mimes     = array();
-		[ $file_groups, $file_mimes, $structure ] = self::get_upload_folder_information( $files );
+		$file_groups = array();
+		$file_mimes  = array();
+		$structure   = array();
+		try {
+			$files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($this->content_dir, RecursiveDirectoryIterator::SKIP_DOTS), RecursiveIteratorIterator::SELF_FIRST);
+			[ $file_groups, $file_mimes, $structure ] = self::get_upload_folder_information( $files );
+		} catch ( Exception $exception ) {
+			// translators: %s: error message.
+			$this->set_error_log_message( sprintf( esc_html__( 'Error while getting files during SIP creation. Check: %s', 'sip' ), $exception ), Log_Severity::Warning );
+		}
 
 		$scope = '';
 		if ( $file_mimes ) {

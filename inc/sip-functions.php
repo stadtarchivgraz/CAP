@@ -164,10 +164,9 @@ function starg_convert_size_to_mb( string $size, int $default = 2 ): int {
  * @return bool
  */
 function starg_remove_SIP(string $dir) : bool {
-	$it = new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS);
-	$files = new RecursiveIteratorIterator( $it, RecursiveIteratorIterator::CHILD_FIRST );
-
 	try {
+		$it    = new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS);
+		$files = new RecursiveIteratorIterator( $it, RecursiveIteratorIterator::CHILD_FIRST );
 		$dir_deleted  = array();
 		$file_deleted = array();
 		foreach ($files as $file) {
@@ -183,10 +182,10 @@ function starg_remove_SIP(string $dir) : bool {
 		}
 		return true;
 	} catch ( UnexpectedValueException $e ) {
-		// translators: %1$s: Directory of the archival record in question. %2$s: Error message.
-		$error_log_msg = sprintf( esc_html__( 'SIP %1$s was not removed! Error message: %2$s', 'sip' ), $dir, $e->getMessage() );
 		$logging       = apply_filters( 'starg/logging', null );
 		if ( $logging instanceof Starg_Logging ) {
+			// translators: %1$s: Directory of the archival record in question. %2$s: Error message.
+			$error_log_msg = sprintf( esc_html__( 'SIP %1$s was not removed! Error message: %2$s', 'sip' ), $dir, $e->getMessage() );
 			$logging->create_log_entry( $error_log_msg, Log_Severity::Error );
 		}
 		return false;
