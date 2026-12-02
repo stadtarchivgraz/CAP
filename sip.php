@@ -20,6 +20,9 @@ define( 'STARG_SIP_PLUGIN_BASE_DIR', trailingslashit( dirname( __FILE__ ) ) );
 define( 'STARG_SIP_PLUGIN_BASE_URL', plugin_dir_url( __FILE__ ) );
 
 class Starg_Sip_Plugin {
+	const string STATISTICS_ADMIN_PAGE       = 'starg-statistics';
+	const string IMPORT_MAPPING_ADMIN_PAGE   = 'starg-create-import-mapping';
+	const string DELEGATED_ACCESS_ADMIN_PAGE = 'starg-list-delegated-access';
 
 	function __construct() {
 		register_activation_hook( __FILE__,   array( 'Starg_Sip_Plugin', 'starg_sip_activate' ) );
@@ -33,6 +36,7 @@ class Starg_Sip_Plugin {
 		add_action( 'init',               array( 'Starg_Sip_Plugin', 'starg_load_textdomain' ) );
 		add_action( 'wp_enqueue_scripts', array( 'Starg_Sip_Plugin', 'starg_load_assets' ) );
 		add_action( 'wp',                 array( 'Starg_Sip_Plugin', 'starg_delete_sip_cron_schedule' ) );
+		add_action( 'init',               array( 'Starg_Sip_Plugin', 'register_rest_routes' ) );
 
 		add_action( 'archival_delete_cron_event', array( 'Starg_Sip_Plugin', 'starg_archival_delete_cron_job_function' ) );
 
@@ -57,11 +61,18 @@ class Starg_Sip_Plugin {
 		require_once( STARG_SIP_PLUGIN_BASE_DIR . "admin/sip-options.php" );
 		require_once( STARG_SIP_PLUGIN_BASE_DIR . "admin/sip-meta.php" );
 		if ( is_admin() ) {
+			add_action( 'admin_enqueue_scripts', array( 'Starg_Sip_Plugin', 'load_admin_assets' ) );
+
 			require_once( STARG_SIP_PLUGIN_BASE_DIR . 'admin/admin-notification.php' );
 			Starg_Admin_Notification::init();
 			require_once( STARG_SIP_PLUGIN_BASE_DIR . 'admin/admin-pages.php' );
 			Starg_Admin_Pages::init();
 		}
+	}
+
+	public static function register_rest_routes() {
+		require_once( STARG_SIP_PLUGIN_BASE_DIR . 'inc/rest-routes/delegated-access-route.class.php' );
+		new Delegated_Access_Route();
 	}
 
 	/**
@@ -154,6 +165,10 @@ class Starg_Sip_Plugin {
 			wp_enqueue_script('utils');// WordPress Script!
 			wp_enqueue_script('user-profile');// WordPress Script!
 		}
+	}
+
+	public static function load_admin_assets() {
+		wp_enqueue_style( 'sip_admin', STARG_SIP_PLUGIN_BASE_URL . 'css/admin-styles.css', array(), STARG_SIP_PLUGIN_VERSION );
 	}
 
 	/**

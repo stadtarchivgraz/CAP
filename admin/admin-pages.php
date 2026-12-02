@@ -1,4 +1,5 @@
 <?php
+if (! defined('WPINC')) { die; }
 
 require_once( STARG_SIP_PLUGIN_BASE_DIR . "inc/user-helper.php" );
 class Starg_Admin_Pages {
@@ -9,8 +10,9 @@ class Starg_Admin_Pages {
 	);
 
 	public static function init() {
-		add_action( 'admin_menu', array( 'Starg_Admin_Pages', 'starg_add_statistics_page' ) );
-		add_action( 'admin_menu', array( 'Starg_Admin_Pages', 'starg_add_import_mapping_page' ) );
+		add_action( 'admin_menu', array( __CLASS__, 'starg_add_statistics_page' ) );
+		add_action( 'admin_menu', array( __CLASS__, 'starg_add_import_mapping_page' ) );
+		add_action( 'admin_menu', array( __CLASS__, 'starg_add_delegated_access_list_page' ) );
 	}
 
 	/**
@@ -22,8 +24,8 @@ class Starg_Admin_Pages {
 			esc_html__( 'Statistics', 'sip' ),
 			esc_html__( 'Statistics', 'sip' ),
 			'edit_others_pages',
-			'starg-statistics',
-			array( 'Starg_Admin_Pages', 'starg_render_statistics_page' ),
+			Starg_Sip_Plugin::STATISTICS_ADMIN_PAGE,
+			array( __CLASS__, 'starg_render_statistics_page' ),
 		);
 	}
 
@@ -36,8 +38,19 @@ class Starg_Admin_Pages {
 			esc_html__( 'Import mapping', 'sip' ),
 			esc_html__( 'Import mapping', 'sip' ),
 			'edit_others_pages',
-			'starg-create-import-mapping',
-			array( 'Starg_Admin_Pages', 'starg_render_import_mapping_page' ),
+			Starg_Sip_Plugin::IMPORT_MAPPING_ADMIN_PAGE,
+			array( __CLASS__, 'starg_render_import_mapping_page' ),
+		);
+	}
+
+	public static function starg_add_delegated_access_list_page() {
+		add_submenu_page(
+			'edit.php?post_type=' . Archival_Custom_Posts::ARCHIVAL_POST_TYPE_SLUG,
+			esc_html__( 'Delegated access', 'sip' ),
+			esc_html__( 'Delegated access', 'sip' ),
+			'edit_others_pages',
+			Starg_Sip_Plugin::DELEGATED_ACCESS_ADMIN_PAGE,
+			array( __CLASS__, 'starg_render_delegated_access_list' ),
 		);
 	}
 
@@ -439,47 +452,25 @@ class Starg_Admin_Pages {
 				</script>
 			</form>
 		</div>
-		<style>
-			.starg-mapping-page .description {
-				background-color: #fff;
-				padding: .25rem .75rem;
-				margin-bottom: 1.5rem;
-				border: 1px solid #c3c4c7;
-				box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
-			}
-			.starg-mapping-page .description .header {
-				display: flex;
-				align-items:center;
-			}
-			.starg-mapping-page .description p {
-				font-size: 1rem;
-			}
-			.starg-mapping-page td span {
-				display: inline-block;
-				margin-top: .25rem;
-			}
-			.starg-mapping-page #static-fields label {
-				display: block;
-				font-weight: 600;
-				margin-bottom: .25rem;
-			}
-			.starg-mapping-page td {
-				vertical-align: middle;
-			}
-			.starg-mapping-page td input[type="text"] {
-				width: 100%;
-			}
-			.starg-mapping-page .widefat .starg-actions {
-				vertical-align: middle;
-				width: 20%;
-			}
-			.starg-mapping-page .col-id {
-				width: 25%;
-			}
-			.starg-mapping-page .col-order {
-				width: 20%;
-			}
-		</style>
+	<?php
+	}
+
+	public static function starg_render_delegated_access_list() {
+		require_once( STARG_SIP_PLUGIN_BASE_DIR . "admin/delegated-access-list.class.php" );
+		$delegated_access_list = new Delegated_Access_List();
+		$delegated_access_list->process_bulk_action();
+		$delegated_access_list->display_notification();
+		$delegated_access_list->prepare_items();
+		?>
+		<div class="wrap sip">
+			<h1 class="wp-heading-inline" style="margin-bottom:16px;"><?php esc_html_e( 'Delegated access', 'sip' ); ?></h1>
+			<hr class="wp-header-end">
+			<form method="post">
+				<input type="hidden" name="page" value="starg-list-delegated-access">
+				<?php $delegated_access_list->search_box( esc_attr__( 'Search', 'sip' ), 'search_id' ); ?>
+				<?php $delegated_access_list->display(); ?>
+			</form>
+		</div>
 	<?php
 	}
 
