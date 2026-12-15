@@ -29,14 +29,14 @@ msgstr "Benutzerdefinierte Felder"
 #: sip.php
 #: admin/sip-meta.php:47
 #: admin/sip-meta.php:48
-#: template-parts/content-archival.php:177
+#: template-parts/content-archival.php:178
 #: template-parts/content-archivals-list.php:59
 msgid "SIP"
 msgstr "SIP"
 
 #: admin/sip-meta.php:50
 #: inc/form-validation/create-sip-pdf.class.php:213
-#: template-parts/content-archival.php:87
+#: template-parts/content-archival.php:88
 msgid "Date/Time"
 msgstr "Datum/Uhrzeit"
 
@@ -52,8 +52,12 @@ msgstr "bis"
 msgid "Creation Place"
 msgstr "Schöpfungsort"
 
+#: admin/delegated-access-list.class.php:98
 #: admin/sip-meta.php:58
-#: template-parts/content-sip-form.php:221
+#: inc/form-validation/delegated-access.class.php:643
+#: inc/form-validation/delegated-access.class.php:848
+#: inc/form-validation/delegated-access.class.php:885
+#: template-parts/content-sip-form.php:227
 #: template-parts/forms/profileform.php:291
 msgid "Address"
 msgstr "Adresse"
@@ -77,34 +81,34 @@ msgstr "Medien"
 #: admin/create-mapping-for-import.class.php:103
 #: admin/sip-meta.php:69
 #: inc/form-validation/create-sip-pdf.class.php:209
-#: template-parts/content-archival.php:85
+#: template-parts/content-archival.php:86
 msgid "Originator"
 msgstr "Urheber*in"
 
 #: admin/sip-meta.php:71
 #: inc/archival-cpt.php:308
 #: inc/form-validation/create-sip-pdf.class.php:217
-#: template-parts/content-archival.php:93
+#: template-parts/content-archival.php:94
 msgid "Upload Purpose"
 msgstr "Upload-Zweck"
 
 #: admin/sip-meta.php:75
 #: inc/form-validation/create-sip-pdf.class.php:105
-#: template-parts/content-archival.php:96
+#: template-parts/content-archival.php:97
 msgid "Blocking Time"
 msgstr "Sperrzeit"
 
 #: admin/sip-meta.php:100
-#: inc/form-validation/create-sip.class.php:712
-#: template-parts/content-sip-form.php:314
+#: inc/form-validation/create-sip.class.php:716
+#: template-parts/content-sip-form.php:324
 msgid "Note"
 msgstr "Anmerkung"
 
 #: admin/sip-meta.php:103
 #: inc/form-validation/create-sip-pdf.class.php:236
-#: inc/form-validation/create-sip.class.php:705
-#: template-parts/content-archival.php:134
-#: template-parts/content-sip-form.php:308
+#: inc/form-validation/create-sip.class.php:709
+#: template-parts/content-archival.php:135
+#: template-parts/content-sip-form.php:318
 msgid "Numbering"
 msgstr "Nummerierung"
 
@@ -113,7 +117,7 @@ msgid "Meta Fields"
 msgstr "Metafelder"
 
 #: admin/sip-meta.php:112
-#: template-parts/content-sip-form.php:305
+#: template-parts/content-sip-form.php:315
 msgid "Archive information"
 msgstr "Archivinformationen"
 
@@ -207,70 +211,70 @@ msgstr "Benutzerdefiniertes CSS"
 msgid "Information Texts"
 msgstr "Informationstexte"
 
-#: admin/admin-pages.php:119
-#: admin/admin-pages.php:153
-#: admin/sip-options.php:353
-#: admin/sip-options.php:356
+#: admin/admin-pages.php:100
+#: admin/admin-pages.php:134
+#: admin/sip-options.php:361
+#: admin/sip-options.php:364
 #: inc/form-validation/export-statistics.class.php:67
 msgid "Name"
 msgstr "Name"
 
-#: admin/sip-options.php:362
+#: admin/sip-options.php:370
 msgid "Upload Purpose Options"
 msgstr "Upload-Zweck Optionen"
 
-#: admin/sip-options.php:366
+#: admin/sip-options.php:374
 msgid "Blocking Time Options"
 msgstr "Sperrzeit Optionen"
 
-#: admin/sip-options.php:370
+#: admin/sip-options.php:378
 msgid "Blocking Time Upload Purpose"
 msgstr "Sperrzeit - Upload Zweck"
 
-#: admin/sip-options.php:373
+#: admin/sip-options.php:381
 msgid "Blocking Time Calculate"
 msgstr "Sperrzeit Berechnung"
 
 #: admin/create-mapping-for-import.class.php:79
-#: admin/sip-options.php:380
-#: admin/sip-options.php:382
-#: template-parts/content-sip-form.php:72
+#: admin/sip-options.php:388
+#: admin/sip-options.php:390
+#: template-parts/content-sip-form.php:73
 msgid "Title"
 msgstr "Titel"
 
-#: admin/sip-options.php:385
-#: admin/sip-options.php:391
+#: admin/sip-options.php:393
+#: admin/sip-options.php:399
 msgid "Type"
 msgstr "Typ"
 
-#: admin/sip-options.php:397
-#: admin/sip-options.php:407
+#: admin/sip-options.php:405
+#: admin/sip-options.php:415
 msgid "Custom Meta Data"
 msgstr "Benutzerdefinierte Metadaten"
 
-#: admin/sip-options.php:401
+#: admin/sip-options.php:409
 msgid "Form fields"
 msgstr "Formularfelder"
 
-#: admin/sip-options.php:403
+#: admin/sip-options.php:411
 #: inc/form-validation/export-statistics.class.php:94
 #: inc/form-validation/export-statistics.class.php:131
 msgid "Users"
 msgstr "Benutzer*in"
 
-#: admin/sip-options.php:405
+#: admin/sip-options.php:413
 msgid "Archival Users"
 msgstr "Archivbenutzer*in"
 
-#: admin/sip-options.php:420
+#: admin/sip-options.php:428
 msgid "Term Options"
 msgstr "Optionen"
 
-#: admin/sip-options.php:423
+#: admin/sip-options.php:431
 msgid "Institution Name abbreviation"
 msgstr "Abkürzung für den Namen der Institution"
 
-#: admin/sip-options.php:426
+#: admin/sip-options.php:434
 msgid "SIP Referenz"
 msgstr "SIP Referenz"
 
@@ -394,10 +398,10 @@ msgstr "Liste filtern"
 msgid "archival"
 msgstr "archivalie"
 
-#: admin/admin-pages.php:106
+#: admin/admin-pages.php:87
+#: admin/admin-pages.php:102
 #: admin/admin-pages.php:121
-#: admin/admin-pages.php:140
-#: admin/admin-pages.php:155
+#: admin/admin-pages.php:136
 #: inc/archival-cpt.php:131
 #: inc/form-validation/export-statistics.class.php:69
 #: inc/form-validation/export-statistics.class.php:94
@@ -485,9 +489,10 @@ msgstr "Alle anzeigen"
 msgid "SIP-Folder"
 msgstr "SIP-Ordner"
 
-#: admin/admin-pages.php:107
-#: admin/admin-pages.php:130
-#: admin/admin-pages.php:141
+#: admin/admin-pages.php:88
+#: admin/admin-pages.php:111
+#: admin/admin-pages.php:122
+#: admin/delegated-access-list.class.php:96
 #: inc/archival-cpt.php:309
 #: inc/form-validation/create-sip-pdf.class.php:253
 msgid "User"
@@ -507,7 +512,7 @@ msgstr "gelöscht"
 msgid "all"
 msgstr "alle"
 
-#: template-parts/content-sip-form.php:233
+#: template-parts/content-sip-form.php:239
 #: template-parts/forms/filterform.php:111
 msgid "Upload purpose"
 msgstr "Upload-Zweck"
@@ -517,13 +522,13 @@ msgid "Year"
 msgstr "Jahr"
 
 #: inc/form-validation/create-sip-pdf.class.php:223
-#: template-parts/content-archival.php:109
-#: template-parts/content-sip-form.php:142
+#: template-parts/content-archival.php:110
+#: template-parts/content-sip-form.php:146
 #: template-parts/forms/filterform.php:162
 msgid "Tags"
 msgstr "Schlagwörter"
 
-#: admin/admin-pages.php:69
+#: admin/admin-pages.php:470
 #: template-parts/forms/filterform.php:87
 msgid "Search"
 msgstr "Suche"
@@ -536,16 +541,16 @@ msgstr "Geben Sie Ihr altes Passwort ein."
 msgid "The old password is incorrect."
 msgstr "Das alte Passwort ist falsch."
 
-#: admin/admin-pages.php:108
-#: admin/admin-pages.php:122
-#: admin/admin-pages.php:142
-#: admin/admin-pages.php:156
+#: admin/admin-pages.php:89
+#: admin/admin-pages.php:103
+#: admin/admin-pages.php:123
+#: admin/admin-pages.php:137
 #: inc/form-validation/export-statistics.class.php:70
 #: template-parts/forms/profileform.php:28
 msgid "Submissions"
 msgstr "Abgaben"
 
-#: admin/admin-pages.php:167
+#: admin/admin-pages.php:148
 #: template-parts/forms/profileform.php:31
 msgid "Drafts"
 msgstr "Entwürfe"
@@ -555,9 +560,9 @@ msgstr "Entwürfe"
 msgid "Personal account"
 msgstr "Persönliche Daten"
 
-#: template-parts/content-archival.php:173
-#: template-parts/content-archival.php:186
-#: template-parts/content-archival.php:205
+#: template-parts/content-archival.php:174
+#: template-parts/content-archival.php:187
+#: template-parts/content-archival.php:206
 #: template-parts/content-archivals-list.php:53
 #: template-parts/forms/profileform.php:134
 msgid "Edit"
@@ -580,6 +585,8 @@ msgstr "Öffentlicher Name"
 msgid "This selection cannot be changed"
 msgstr "Diese Auswahl kann nicht geändert werden"
 
+#: inc/form-validation/delegated-access.class.php:688
+#: inc/form-validation/delegated-access.class.php:693
 #: template-parts/forms/profileform.php:241
 #: template-parts/forms/profileform.php:246
 msgid "First name"
@@ -595,6 +602,7 @@ msgstr "Nachname"
 msgid "Email address"
 msgstr "E-Mail"
 
+#: inc/form-validation/delegated-access.class.php:725
 #: template-parts/forms/profileform.php:277
 msgid "Date of birth"
 msgstr "Geburtstag"
@@ -603,19 +611,23 @@ msgstr "Geburtstag"
 msgid "You must be at least 18 years old"
 msgstr "Sie müssen mindestens 18 Jahre alt sein"
 
+#: inc/form-validation/delegated-access.class.php:648
 #: template-parts/forms/profileform.php:296
 msgid "Street and Number"
 msgstr "Straße und Nummer"
 
+#: inc/form-validation/delegated-access.class.php:658
 #: template-parts/forms/profileform.php:306
 msgid "ZIP Code"
 msgstr "PLZ"
 
+#: inc/form-validation/delegated-access.class.php:663
 #: template-parts/forms/profileform.php:311
 msgid "City"
 msgstr "Ort"
 
-#: template-parts/content-sip-form.php:369
+#: inc/form-validation/delegated-access.class.php:765
+#: template-parts/content-sip-form.php:379
 #: template-parts/forms/profileform.php:329
 msgid "Save"
 msgstr "Speichern"
@@ -661,40 +673,41 @@ msgstr "SIP Profil"
 msgid "SIP Archive"
 msgstr "SIP Archiv"
 
-#: sip.php:89
+#: sip.php:97
 msgid "draft"
 msgstr "Entwurf"
 
-#: sip.php:90
+#: inc/db/delegated-access.php:201
+#: sip.php:98
 msgid "pending"
 msgstr "Ausstehend"
 
-#: sip.php:91
+#: sip.php:99
 msgid "publish"
 msgstr "Öffentlich"
 
 #: admin/create-mapping-for-import.class.php:133
 #: inc/form-validation/create-sip-pdf.class.php:205
-#: template-parts/content-archival.php:76
-#: template-parts/content-sip-form.php:209
+#: template-parts/content-archival.php:77
+#: template-parts/content-sip-form.php:215
 msgid "Location"
 msgstr "Ort"
 
-#: admin/admin-pages.php:703
+#: admin/admin-pages.php:662
 #: inc/form-validation/create-sip-pdf.class.php:92
 #: inc/form-validation/create-sip-pdf.class.php:93
-#: template-parts/content-archival.php:78
-#: template-parts/content-archival.php:86
+#: template-parts/content-archival.php:79
+#: template-parts/content-archival.php:87
 msgid "unknown"
 msgstr "unbekannt"
 
 #: admin/create-mapping-for-import.class.php:115
 #: inc/form-validation/create-sip-pdf.class.php:240
-#: template-parts/content-archival.php:136
+#: template-parts/content-archival.php:137
 msgid "Annotation"
 msgstr "Anmerkung"
 
-#: template-parts/content-archival.php:192
+#: template-parts/content-archival.php:193
 msgid "Accept"
 msgstr "Akzeptieren"
 
@@ -705,8 +718,8 @@ msgid "Decline"
 msgstr "Ablehnen"
 
 #: admin/backend-form-validation.class.php:155
-#: template-parts/content-archival.php:210
-#: template-parts/content-sip-form.php:364
+#: template-parts/content-archival.php:211
+#: template-parts/content-sip-form.php:374
 msgid "Submit"
 msgstr "Senden"
 
@@ -719,52 +732,52 @@ msgstr "Ansicht"
 msgid "Reset map"
 msgstr "Karte zurücksetzen"
 
-#: template-parts/content-sip-form.php:74
+#: template-parts/content-sip-form.php:75
 msgid "Give your submission a descriptive title"
 msgstr "Geben Sie Ihrer Abgabe einen aussagekräftigen Titel"
 
-#: template-parts/content-sip-form.php:77
+#: template-parts/content-sip-form.php:78
 msgid "Maximum 100 characters."
 msgstr "Maximal 100 Zeichen."
 
-#: template-parts/content-sip-form.php:132
+#: template-parts/content-sip-form.php:136
 msgid "Description"
 msgstr "Beschreibung"
 
-#: template-parts/content-sip-form.php:134
+#: template-parts/content-sip-form.php:138
 msgid "You can describe your file in detail here (e.g.: Why is it important for the archive? What does the file show? In what context was the file created? Is there any additional information?)"
 msgstr "Hier können Sie Ihre Datei ausführlich beschreiben (z.B.: Warum ist diese wichtig für das Archiv? Was zeigt die Datei? In welchem Kontext ist die Datei entstanden? Gibt es Zusatzinformationen?)"
 
-#: template-parts/content-sip-form.php:137
+#: template-parts/content-sip-form.php:141
 msgid "Maximum 5000 characters."
 msgstr "Maximal 5000 Zeichen."
 
-#: template-parts/content-sip-form.php:155
+#: template-parts/content-sip-form.php:159
 msgid "Date/time (for a precise time)"
-msgstr "Datum/Uhrzeit (Für einen genauen Zeitpunkt)"
+msgstr "(Start-)Datum/Uhrzeit (Für einen genauen Zeitpunkt)"
 
-#: template-parts/content-sip-form.php:173
+#: template-parts/content-sip-form.php:179
 msgid "Time period (for a longer period)"
 msgstr "Zeitraum (Für einen größeren Zeitraum)"
 
-#: template-parts/content-sip-form.php:177
+#: template-parts/content-sip-form.php:183
 msgid "Hide timeline"
 msgstr "Zeitleiste ausblenden"
 
-#: template-parts/content-sip-form.php:213
+#: template-parts/content-sip-form.php:219
 msgid "Hide map"
 msgstr "Karte ausblenden"
 
-#: template-parts/content-sip-form.php:216
+#: template-parts/content-sip-form.php:222
 msgid "Map (select an exact location or area)"
 msgstr "Karte (Wählen Sie einen genauen Ort oder einen Bereich aus)"
 
-#: template-parts/content-sip-form.php:147
+#: template-parts/content-sip-form.php:151
 msgid "Minimum 1 | Maximum 10"
 msgstr "Mindestens 1 | Maximal 10"
 
 #: admin/create-mapping-for-import.class.php:94
-#: template-parts/content-sip-form.php:252
+#: template-parts/content-sip-form.php:258
 msgid "Blocking time"
 msgstr "Sperrzeit"
 
@@ -791,15 +804,15 @@ msgstr "Hochladen beenden und einfügen von Metadaten"
 msgid "Max SIP Size in Bytes"
 msgstr "Maximale SIP-Größe (in Byte)"
 
-#: admin/sip-options.php:425
+#: admin/sip-options.php:433
 msgid "Used to generate the SIP name."
 msgstr "Wird zur Generierung des SIP-Namens verwendet."
 
-#: admin/sip-options.php:427
+#: admin/sip-options.php:435
 msgid "If empty - the originator's (user's) login will be used."
 msgstr "Wenn dieses Feld leer bleibt, wird automatisch der Login des Urhebers (Nutzers) verwendet."
 
-#: admin/sip-options.php:428
+#: admin/sip-options.php:436
 msgid "Institution Logo"
 msgstr "Institutslogo"
 
@@ -859,7 +872,7 @@ msgid "No archival record found with SIP Post-ID: \"%d\""
 msgstr "Kein Archivdatensatz mit der SIP‑Post‑ID: \"%d\" gefunden."
 
 #: inc/form-validation/create-sip-pdf.class.php:233
-#: template-parts/content-archival.php:132
+#: template-parts/content-archival.php:133
 msgid "Archive Information"
 msgstr "Archivinformation"
 
@@ -953,7 +966,7 @@ msgstr "Ihre persönlichen Angaben wurden erfolgreich aktualisiert."
 msgid "You are not allowed to view this page!"
 msgstr "Sie dürfen diese Seite nicht ansehen!"
 
-#: template-parts/content-archival.php:180
+#: template-parts/content-archival.php:181
 msgid "PDF"
 msgstr "PDF"
 
@@ -985,7 +998,7 @@ msgstr "SIP %1$s wurde nicht entfernt! Fehlermeldung: %2$s."
 msgid "Right Transfer"
 msgstr "Rechteübertragung"
 
-#: admin/sip-options.php:376
+#: admin/sip-options.php:384
 msgid "Right Transfer Text"
 msgstr "Rechteübertragung Text"
 
@@ -1104,8 +1117,8 @@ msgstr "Diese Rolle oder höher ist erforderlich, um eingereichte Archivdatensä
 msgid "Specify the folder where the digital archival records should be stored. By default, all files are saved in the /wp-content/uploads/archival/ directory."
 msgstr "Gib den Ordner an, in dem die digitalen Archivdatensätze gespeichert werden sollen. Standardmäßig werden alle Dateien im Verzeichnis /wp-content/uploads/archival/ gespeichert."
 
-#: admin/admin-pages.php:172
-#: admin/admin-pages.php:189
+#: admin/admin-pages.php:153
+#: admin/admin-pages.php:170
 #: admin/sip-options.php:166
 msgid "Uploads"
 msgstr "Uploads"
@@ -1146,7 +1159,7 @@ msgid "not deleted"
 msgstr "nicht gelöscht"
 
 #. translators: %1$s: File path. %2$d: User ID.
-#: inc/form-validation/create-sip.class.php:1117
+#: inc/form-validation/create-sip.class.php:1121
 #: inc/form-validation/sip-archival-upload.class.php:323
 #, php-format
 msgid "Uploaded File %1$s from user id %2$d is infected"
@@ -1209,56 +1222,56 @@ msgstr "Beim Versuch, eine hochgeladene Datei zu löschen, gab es Probleme beim 
 msgid "Problems updating the CSV for upload %1$s in SIP folder %2$s from user ID %3$d."
 msgstr "Probleme beim Aktualisieren der CSV-Datei für den Upload %1$s im SIP-Ordner %2$s vo Benutzer*in mit der ID %3$d."
 
-#: admin/admin-pages.php:23
 #: admin/admin-pages.php:24
-#: admin/admin-pages.php:86
+#: admin/admin-pages.php:25
+#: admin/admin-pages.php:67
 msgid "Statistics"
 msgstr "Statistiken"
 
-#: admin/admin-pages.php:94
-#: admin/admin-pages.php:534
-#: admin/admin-pages.php:581
+#: admin/admin-pages.php:75
+#: admin/admin-pages.php:493
+#: admin/admin-pages.php:540
 msgid "There are no elements to display."
 msgstr "Es sind keine Elemente zum Anzeigen vorhanden."
 
-#: admin/admin-pages.php:120
-#: admin/admin-pages.php:154
-#: admin/admin-pages.php:171
-#: admin/admin-pages.php:188
+#: admin/admin-pages.php:101
+#: admin/admin-pages.php:135
+#: admin/admin-pages.php:152
+#: admin/admin-pages.php:169
 #: inc/form-validation/export-statistics.class.php:68
 msgid "Username"
 msgstr "Benutzername"
 
-#: admin/admin-pages.php:109
-#: admin/admin-pages.php:123
-#: admin/admin-pages.php:143
-#: admin/admin-pages.php:157
+#: admin/admin-pages.php:90
+#: admin/admin-pages.php:104
+#: admin/admin-pages.php:124
+#: admin/admin-pages.php:138
 #: inc/form-validation/export-statistics.class.php:71
 msgid "Files submitted"
 msgstr "Eingereichte Dateien"
 
-#: admin/admin-pages.php:124
-#: admin/admin-pages.php:158
+#: admin/admin-pages.php:105
+#: admin/admin-pages.php:139
 #: inc/form-validation/export-statistics.class.php:72
 msgid "Extra*"
 msgstr "Extra*"
 
-#: admin/admin-pages.php:135
+#: admin/admin-pages.php:116
 #: inc/form-validation/export-statistics.class.php:116
 msgid "Data from administrators or test users"
 msgstr "Daten von Administratoren oder Testbenutzern"
 
-#: admin/admin-pages.php:211
+#: admin/admin-pages.php:192
 msgid "Export as CSV"
 msgstr "Als CSV exportieren"
 
-#: admin/admin-pages.php:558
-#: admin/admin-pages.php:666
+#: admin/admin-pages.php:517
+#: admin/admin-pages.php:625
 msgid "Total"
 msgstr "Gesamt"
 
 #. translators: %d: User-ID.
-#: admin/admin-pages.php:723
+#: admin/admin-pages.php:682
 #, php-format
 msgid "User with the ID %d has not selected an archive."
 msgstr "Benutzer*in mit der ID %d hat kein Archiv ausgewählt."
@@ -1287,6 +1300,9 @@ msgstr "Anzahl der eingereichten Dateien"
 msgid "Submitted"
 msgstr "Eingereicht"
 
+#: admin/delegated-access-list.class.php:99
+#: inc/form-validation/delegated-access.class.php:849
+#: inc/form-validation/delegated-access.class.php:890
 #: inc/form-validation/export-statistics.class.php:94
 #: inc/form-validation/export-statistics.class.php:131
 msgid "Files"
@@ -1318,17 +1334,17 @@ msgstr "Probleme beim Erstellen des Vorschaubilds für Datei %s."
 msgid "Test User"
 msgstr "Testbenutzer"
 
-#: template-parts/content-sip-form.php:359
+#: template-parts/content-sip-form.php:369
 msgid "Save as draft"
 msgstr "Als Entwurf speichern"
 
-#: admin/admin-pages.php:102
-#: admin/admin-pages.php:136
+#: admin/admin-pages.php:83
+#: admin/admin-pages.php:117
 msgid "Archive-related statistics"
 msgstr "Archivbezogene Statistiken"
 
-#: admin/admin-pages.php:115
-#: admin/admin-pages.php:149
+#: admin/admin-pages.php:96
+#: admin/admin-pages.php:130
 msgid "Statistics by user"
 msgstr "Statistiken nach Benutzer*in"
 
@@ -1344,39 +1360,41 @@ msgstr "Die hochgeladene Datei %1$s wurde nicht in das Upload-Verzeichnis %2$s v
 msgid "Problem with file %1$s from user %2$d. File %3$s. Virus scan result: %4$s"
 msgstr "Problem mit Datei %1$s von Benutzer*in %2$d. Datei %3$s. Virus-Scannergebnis: %4$s"
 
-#: inc/form-validation/create-sip.class.php:1099
+#: inc/form-validation/create-sip.class.php:1103
 #: inc/form-validation/sip-archival-upload.class.php:305
+#: inc/malware-scan-helper.class.php:57
 msgid "ClamAV: not responding"
 msgstr "ClamAV: reagiert nicht"
 
-#: inc/form-validation/create-sip.class.php:1104
+#: inc/form-validation/create-sip.class.php:1108
 #: inc/form-validation/sip-archival-upload.class.php:310
 msgid "ClamAV is not ready/responding"
 msgstr "ClamAV ist nicht bereit/reagiert nicht"
 
-#: inc/form-validation/create-sip.class.php:1105
+#: inc/form-validation/create-sip.class.php:1109
 #: inc/form-validation/sip-archival-upload.class.php:311
+#: inc/malware-scan-helper.class.php:62
 msgid "ClamAV: not ready"
 msgstr "ClamAV: nicht bereit"
 
 #. translators: %1$s: path to the file. %2$s: user id.
-#: inc/form-validation/create-sip.class.php:1110
+#: inc/form-validation/create-sip.class.php:1114
 #: inc/form-validation/sip-archival-upload.class.php:316
 #, php-format
 msgid "Uploaded File %1$s from user id %2$d was not scanned. File not found"
 msgstr "Hochgeladene Datei %1$s von Benutzer*in mit der ID %2$d wurde nicht gescannt. Datei nicht gefunden"
 
-#: inc/form-validation/create-sip.class.php:1111
+#: inc/form-validation/create-sip.class.php:1115
 #: inc/form-validation/sip-archival-upload.class.php:317
 msgid "ClamAV: file not found"
 msgstr "ClamAV: Datei nicht gefunden"
 
-#: inc/form-validation/create-sip.class.php:1118
+#: inc/form-validation/create-sip.class.php:1122
 #: inc/form-validation/sip-archival-upload.class.php:324
 msgid "ClamAV: virus detected"
 msgstr "ClamAV: Virus erkannt"
 
-#: inc/form-validation/create-sip.class.php:1121
+#: inc/form-validation/create-sip.class.php:1125
 #: inc/form-validation/sip-archival-upload.class.php:327
 msgid "ClamAV: file is safe"
 msgstr "ClamAV: Datei ist sicher"
@@ -1392,19 +1410,19 @@ msgid "No SIP data found for post %1$s for SIP folder %2$s requested by %3$d."
 msgstr "Keine SIP-Daten gefunden für Beitrag %1$s im SIP-Ordner %2$s angefragt von %3$d."
 
 #. translators: %s: Errormessage.
-#: sip.php:201
+#: sip.php:213
 #, php-format
 msgid "Archival delete cron not scheduled. see: %s"
 msgstr "Der Archivlösch-Cron ist nicht geplant. Siehe: %s"
 
 #. translators: %1$s: Post-ID. %2$d: SIP folder.
-#: sip.php:264
+#: sip.php:276
 #, php-format
 msgid "Post meta for post %1$d and SIP folder %2$s not deleted."
 msgstr "Post-Metadaten für Beitrag %1$d und SIP-Ordner %2$s wurden nicht gelöscht."
 
 #. translators: %1$s: Post-ID. %2$d: SIP folder.
-#: sip.php:270
+#: sip.php:282
 #, php-format
 msgid "Post with ID %1$d and SIP folder %2$s not deleted."
 msgstr "Beitrag mit ID %1$d und SIP-Ordner %2$s wurde nicht gelöscht."
@@ -1416,16 +1434,16 @@ msgid "%1$s In order to create thumbnails from PDF files, you might need to chan
 msgstr "%1$s Um Thumbnails aus PDF-Dateien zu erstellen, müssen Sie möglicherweise die Sicherheitsrichtlinie von ImageMagick ändern. Überprüfen Sie die Datei policy.xml im Installationsordner von ImageMagick. Ändern Sie die Zeile %2$s zu %3$s"
 
 #. translators: %s: formatted filesize.
-#: admin/admin-pages.php:563
+#: admin/admin-pages.php:522
 #, php-format
 msgid "Total filesize: %s"
 msgstr "Gesamte Dateigröße: %s"
 
-#: admin/admin-pages.php:648
+#: admin/admin-pages.php:607
 msgid "User role"
 msgstr "Benutzerrolle"
 
-#: admin/admin-pages.php:649
+#: admin/admin-pages.php:608
 msgid "Number of users"
 msgstr "Anzahl der Benutzer*innen"
 
@@ -1493,7 +1511,7 @@ msgstr "Dies ist eine Vorschau des E-Mail-Designs."
 msgid "Enable debug logging"
 msgstr "Debug-Logging aktivieren"
 
-#: admin/sip-options.php:478
+#: admin/sip-options.php:486
 #: inc/email-helper.php:156
 msgid "This is an automated notification email. Please do not reply directly."
 msgstr "Dies ist eine automatisierte Benachrichtigungs-E-Mail. Bitte antworten Sie nicht direkt."
@@ -1515,18 +1533,21 @@ msgid "If you need assistance, contact us at %s."
 msgstr "Wenn Sie Hilfe benötigen, kontaktieren Sie uns unter %s"
 
 #. translators: %s: Title of the website.
+#: admin/delegated-access-list.class.php:560
 #: inc/form-validation/form-validation.class.php:135
 #, php-format
 msgid "Notification from %s"
 msgstr "Benachrichtigung von %s"
 
 #. translators: %s: The class which called the function.
+#: admin/delegated-access-list.class.php:566
 #: inc/form-validation/form-validation.class.php:141
 #, php-format
 msgid "Email notification for %s not sent. Missing recipient!"
 msgstr "E-Mail-Benachrichtigung für %s nicht gesendet. Empfänger fehlt!"
 
 #. translators: %1$s: The class which called the function. %2$s: Email address of the user to whom the email should have been sent.
+#: admin/delegated-access-list.class.php:590
 #: inc/form-validation/form-validation.class.php:165
 #, php-format
 msgid "Email notification for %1$s to %2$s not sent."
@@ -1594,14 +1615,14 @@ msgstr "Der Benutzer mit der ID %d hat kein Archiv ausgewählt!"
 
 #. translators: %s: Name of the institution.
 #: inc/form-validation/sip-archival-actions-form.class.php:440
-#: inc/form-validation/sip-upload-form-validation.class.php:257
+#: inc/form-validation/sip-upload-form-validation.class.php:261
 #, php-format
 msgid "New archival record submitted to %s."
 msgstr "Neuer Archivdatensatz an %s gesendet."
 
 #. translators: %s: Name of the user.
 #: inc/form-validation/sip-archival-actions-form.class.php:455
-#: inc/form-validation/sip-upload-form-validation.class.php:272
+#: inc/form-validation/sip-upload-form-validation.class.php:276
 #, php-format
 msgid ""
 "Dear %s,\n"
@@ -1622,7 +1643,7 @@ msgstr ""
 
 #. translators: %s: Name of the institution.
 #: inc/form-validation/sip-archival-actions-form.class.php:463
-#: inc/form-validation/sip-upload-form-validation.class.php:280
+#: inc/form-validation/sip-upload-form-validation.class.php:284
 #, php-format
 msgid "Your submission to the archive %s has been received."
 msgstr "Ihre Einreichung im Archiv %s wurde empfangen."
@@ -1707,7 +1728,7 @@ msgstr "Sind Sie sicher, dass Sie %s löschen möchten? Alle Dateien werden gel�
 
 #. translators: %1$s: Title of the submission. %2$s: Name of the user. %3$s: Name of the institution. %4$s: Link to the post.
 #: inc/form-validation/sip-archival-actions-form.class.php:430
-#: inc/form-validation/sip-upload-form-validation.class.php:247
+#: inc/form-validation/sip-upload-form-validation.class.php:251
 #, php-format
 msgid ""
 "Title: %1$s\n"
@@ -1746,7 +1767,7 @@ msgstr "[Fehler]"
 msgid "delete notification"
 msgstr "Benachrichtigung löschen"
 
-#: template-parts/content-archival.php:217
+#: template-parts/content-archival.php:218
 msgid "This post has been deleted and is in the trash."
 msgstr "Dieser Beitrag wurde gelöscht und befindet sich im Papierkorb."
 
@@ -1800,7 +1821,8 @@ msgstr "Fügen Sie den Namen und die E-Mail-Adresse des zuständigen Archivars (
 msgid "This might be useful if a contributor wants to directly contact you."
 msgstr "Dies kann nützlich sein, wenn ein Mitwirkender Sie direkt kontaktieren möchte."
 
-#: inc/security-settings.php:83
+#: inc/security-settings.php:65
+#: inc/security-settings.php:87
 msgid "REST API not available"
 msgstr "REST-API nicht verfügbar"
 
@@ -1918,7 +1940,7 @@ msgid "Supported file types are: %s"
 msgstr "Unterstützte Dateitypen sind: %s"
 
 #. translators: %1$s: Number of files. %2$s: Name of the folder.
-#: admin/admin-pages.php:627
+#: admin/admin-pages.php:586
 #, php-format
 msgid "There is %1$s file in folder %2$s."
 msgid_plural "There are %1$s files in folder %2$s."
@@ -1926,24 +1948,25 @@ msgstr[0] "Es gibt %1$s Dateie im Ordner %2$s."
 msgstr[1] "Es gibt %1$s Dateien im Ordner %2$s."
 
 #. translators: %s: The class which called the function.
+#: admin/delegated-access-list.class.php:553
 #: inc/form-validation/form-validation.class.php:128
 msgid "Email notification not active!"
 msgstr "E-Mail Benachrichtigungen sind nicht aktiv!"
 
-#: template-parts/content-archival.php:118
+#: template-parts/content-archival.php:119
 msgid "not available"
 msgstr "nicht verfügbar"
 
-#: template-parts/content-archival.php:124
+#: template-parts/content-archival.php:125
 msgid "Date of first submission"
 msgstr "Datum der ersten Einreichung"
 
-#: template-parts/content-archival.php:126
+#: template-parts/content-archival.php:127
 msgid "Uploading user"
 msgstr "Benutzer*in"
 
 #. translators: %s: Link to the website.
-#: admin/sip-options.php:469
+#: admin/sip-options.php:477
 #, php-format
 msgctxt "Preview text for the email notifications"
 msgid ""
@@ -1983,7 +2006,7 @@ msgstr "Grund der Ablehnung: %s"
 msgid "If you have any questions regarding the rejection, please contact %1$s at %2$s."
 msgstr "Wenn Sie Fragen zur Ablehnung haben, wenden Sie sich bitte an %1$s unter %2$s."
 
-#: admin/admin-pages.php:184
+#: admin/admin-pages.php:165
 msgid "Uploads without post or metadata"
 msgstr "Uploads ohne Beitrag oder Metadaten"
 
@@ -2164,7 +2187,7 @@ msgstr "Legt den Text fest, der im Frontend zusammen mit einem Link zur Datensch
 msgid "Usually, only users with the \"editor\" role are notified about submissions. Use this field to select administrators who should also be notified."
 msgstr "In der Regel werden nur Nutzer mit der Rolle ‚Editor‘ über Einreichungen benachrichtigt. Verwenden Sie dieses Feld, um Administratoren auszuwählen, die ebenfalls benachrichtigt werden sollen."
 
-#: admin/sip-options.php:364
+#: admin/sip-options.php:372
 msgid ""
 "Defines the predefined reasons for which users can upload files.\n"
 "The entries configured here are available for selection in the upload form. Each entry represents a possible upload purpose (e.g. archiving, publication, private storage)."
@@ -2172,7 +2195,7 @@ msgstr ""
 "Legt die vordefinierten Gründe fest, aus denen Nutzer Dateien hochladen können.\n"
 "Die hier konfigurierten Einträge stehen im Upload-Formular zur Auswahl zur Verfügung. Jeder Eintrag repräsentiert einen möglichen Upload-Zweck (z. B. Archivierung, Veröffentlichung, private Ablage)."
 
-#: admin/sip-options.php:368
+#: admin/sip-options.php:376
 msgid ""
 "Defines the available blocking periods users can choose from during upload.\n"
 "The blocking time determines how long uploaded files remain inaccessible to the public. The configured values are presented to users as selectable options."
@@ -2180,7 +2203,7 @@ msgstr ""
 "Legt die verfügbaren Sperrzeiträume fest, aus denen Nutzer beim Upload wählen können.\n"
 "Die Sperrzeit bestimmt, wie lange hochgeladene Dateien für die Öffentlichkeit nicht zugänglich sind. Die konfigurierten Werte werden den Nutzern als Auswahloptionen angezeigt."
 
-#: admin/sip-options.php:371
+#: admin/sip-options.php:379
 msgid ""
 "Specifies which upload purposes allow a blocking time to be selected or applied.\n"
 "Only the upload purposes defined here will enable users to set a blocking time during upload. Make sure to use a comma separated list of one or more defined upload purposes from the previous selection."
@@ -2188,7 +2211,7 @@ msgstr ""
 "Legt fest, für welche Upload-Zwecke eine Sperrzeit ausgewählt oder angewendet werden kann.\n"
 "Nur die hier definierten Upload-Zwecke erlauben es Nutzern, beim Hochladen eine Sperrzeit festzulegen. Verwenden Sie eine durch Kommas getrennte Liste aus einem oder mehreren zuvor definierten Upload-Zwecken."
 
-#: admin/sip-options.php:374
+#: admin/sip-options.php:382
 msgid ""
 "Defines how the blocking time is calculated by default.\n"
 "This setting allows you to specify a rule used to automatically determine the end of the blocking period, e.g. year of birth + 100 years."
@@ -2196,7 +2219,7 @@ msgstr ""
 "Legt fest, wie die Sperrzeit standardmäßig berechnet wird.\n"
 "Diese Einstellung ermöglicht es, eine Regel zur automatischen Ermittlung des Endes der Sperrzeit festzulegen, z. B. Geburtsjahr + 100 Jahre."
 
-#: admin/sip-options.php:377
+#: admin/sip-options.php:385
 msgid ""
 "Defines the text displayed to users regarding the transfer of rights.\n"
 "The content should provide information about the donation agreement between the users and the website and clearly explain the legal terms of the transfer."
@@ -2210,35 +2233,35 @@ msgstr ""
 msgid "Trying to delete the uploads of post %s. But this post has no sip_folder post_meta."
 msgstr "Versuch, die Uploads des Beitrags %s zu löschen. Dieser Beitrag besitzt jedoch keine sip_folder-Post-Meta-Daten."
 
-#: template-parts/content-sip-form.php:76
+#: template-parts/content-sip-form.php:77
 msgid "Enter a meaningful title for the post. The title is used for identification and is displayed in listings and on the post detail page."
 msgstr "Geben Sie einen aussagekräftigen Titel für den Beitrag an. Der Titel dient der Identifikation und wird in Übersichten sowie auf der Detailseite des Beitrags angezeigt."
 
-#: template-parts/content-sip-form.php:136
+#: template-parts/content-sip-form.php:140
 msgid "Provide a detailed description of the post or the uploaded files. The description may include context, background information, or additional details and helps improve understanding and discoverability."
 msgstr "Geben Sie eine ausführliche Beschreibung des Beitrags oder der hochgeladenen Dateien an. Die Beschreibung kann Kontext, Hintergrundinformationen oder zusätzliche Details enthalten und verbessert das Verständnis sowie die Auffindbarkeit."
 
-#: template-parts/content-sip-form.php:146
+#: template-parts/content-sip-form.php:150
 msgid "Enter tags or keywords to categorize the post or uploaded files. Multiple keywords may be added to improve searchability and filtering."
 msgstr "Geben Sie Schlagwörter an, um den Beitrag oder die hochgeladenen Dateien thematisch einzuordnen. Mehrere Schlagwörter können hinzugefügt werden, um Suche und Filterung zu verbessern."
 
-#: template-parts/content-sip-form.php:159
+#: template-parts/content-sip-form.php:164
 msgid "Enter the date and, if applicable, the time when the uploaded files were created. This refers to the creation time of the content, not the upload date."
 msgstr "Geben Sie das Datum und - falls zutreffend - die Uhrzeit an, zu der die hochgeladenen Dateien erstellt wurden. Dies bezieht sich auf den Erstellungszeitpunkt des Inhalts, nicht auf das Upload-Datum."
 
-#: template-parts/content-sip-form.php:188
+#: template-parts/content-sip-form.php:194
 msgid "Enter the start period when the uploaded files might have been created. This refers to the creation time of the content, not the upload date."
 msgstr "Geben Sie den Startzeitraum an, in dem die hochgeladenen Dateien möglicherweise erstellt wurden. Dies bezieht sich auf den Erstellungszeitpunkt des Inhalts, nicht auf das Upload-Datum."
 
-#: template-parts/content-sip-form.php:194
+#: template-parts/content-sip-form.php:200
 msgid "Enter the end period when the uploaded files might have been created. This refers to the creation time of the content, not the upload date."
 msgstr "Geben Sie den Endzeitraum an, in dem die hochgeladenen Dateien möglicherweise erstellt wurden. Dies bezieht sich auf den Erstellungszeitpunkt des Inhalts, nicht auf das Upload-Datum."
 
-#: template-parts/content-sip-form.php:247
+#: template-parts/content-sip-form.php:253
 msgid "Select the purpose of the upload from the predefined list. The selected purpose helps categorize the content."
 msgstr "Wählen Sie den Zweck des Uploads aus der vordefinierten Liste aus. Der ausgewählte Zweck hilft bei der inhaltlichen Einordnung."
 
-#: template-parts/content-sip-form.php:272
+#: template-parts/content-sip-form.php:278
 msgid "Select a blocking time to define how long the files should remain inaccessible to the public. The available blocking periods are predefined and determine when the content becomes publicly accessible."
 msgstr "Wählen Sie eine Sperrzeit aus, um festzulegen, wie lange die Dateien für die Öffentlichkeit nicht zugänglich sein sollen. Die verfügbaren Sperrzeiträume sind vordefiniert und bestimmen, ab wann die Inhalte öffentlich zugänglich werden."
 
@@ -2252,7 +2275,7 @@ msgstr "Hochgeladene Dateien"
 msgid "Folder: %s"
 msgstr "Ordner: %s"
 
-#: inc/form-validation/create-sip.class.php:930
+#: inc/form-validation/create-sip.class.php:934
 #: inc/render-sip-content-folder.php:144
 msgid "Filenames"
 msgstr "Dateinamen"
@@ -2276,7 +2299,7 @@ msgid "No institution set as %s."
 msgstr ""
 
 #. translators: Text in the physical description (ead:physdesc) of the XML. %1$s: Number of files for the MIME type. %2$s: MIME type.
-#: inc/form-validation/create-sip.class.php:371
+#: inc/form-validation/create-sip.class.php:372
 #, php-format
 msgid "%1$s %2$s"
 msgid_plural "%1$ss %2$s"
@@ -2301,12 +2324,12 @@ msgid "The ClamAV signature date. If the date is over a week old, please contact
 msgstr "Das Datum der ClamAV-Signatur. Sollte das Datum bereits mehr als eine Woche zurückliegen, wenden Sie sich bitte an Ihren Administrator."
 
 #. translators: Text in the physical description (ead:physdesc) of the XML. %s: Number of files in total.
-#: inc/form-validation/create-sip.class.php:378
+#: inc/form-validation/create-sip.class.php:379
 #, php-format
 msgid "%s total"
 msgstr "%s gesamt"
 
-#: inc/form-validation/create-sip.class.php:615
+#: inc/form-validation/create-sip.class.php:619
 msgid "Access Condition"
 msgstr ""
 
@@ -2334,6 +2357,7 @@ msgstr "Beim Verschieben der Datei %s in Ihren Upload-Ordner ist ein Fehler aufg
 msgid "May be a file corruption attack from user %s"
 msgstr "Möglicherweise handelt es sich um einen Angriff durch eine beschädigte Datei des Benutzers %s"
 
+#: inc/file-upload-helper.class.php:107
 #: inc/form-validation/sip-archival-upload.class.php:219
 msgid "File not valid."
 msgstr "Datei ungültig"
@@ -2344,6 +2368,7 @@ msgstr "Datei ungültig"
 msgid "No file sent. User-ID: %s"
 msgstr "Keine Datei empfangen. User-ID: %s"
 
+#: inc/file-upload-helper.class.php:118
 #: inc/form-validation/sip-archival-upload.class.php:228
 msgid "No file sent."
 msgstr "Keine Datei empfangen."
@@ -2355,6 +2380,8 @@ msgstr "Keine Datei empfangen."
 msgid "Exceeded filesize limit. User-ID: %s"
 msgstr "Die maximale Dateigröße wurde überschritten. Benutzer-ID: %s"
 
+#: inc/file-upload-helper.class.php:121
+#: inc/file-upload-helper.class.php:128
 #: inc/form-validation/sip-archival-upload.class.php:233
 #: inc/form-validation/sip-archival-upload.class.php:244
 msgid "Exceeded filesize limit."
@@ -2366,6 +2393,7 @@ msgstr "Die maximale Dateigröße wurde überschritten."
 msgid "Unknown error. User-ID: %s"
 msgstr "Unbekannter Fehler. User-ID: %s"
 
+#: inc/file-upload-helper.class.php:123
 #: inc/form-validation/sip-archival-upload.class.php:237
 msgid "Unknown error. File not uploaded."
 msgstr "Unbekannter Fehler. Datei wurde nicht hochgeladen."
@@ -2380,92 +2408,96 @@ msgstr "Ungültiges Dateiformat. User-ID: %s"
 msgid "Invalid file format."
 msgstr "Ungültiges Dateiformat."
 
+#: admin/delegated-access-list.class.php:100
+#: admin/delegated-access-list.class.php:113
+#: inc/form-validation/delegated-access.class.php:850
+#: inc/form-validation/delegated-access.class.php:898
 #: template-parts/forms/filterform.php:206
 msgid "Status"
 msgstr "Status"
 
-#: admin/admin-pages.php:37
 #: admin/admin-pages.php:38
+#: admin/admin-pages.php:39
 msgid "Import mapping"
 msgstr "Import-Zuordnung"
 
-#: admin/admin-pages.php:236
+#: admin/admin-pages.php:217
 msgid "Create your own import file"
 msgstr "Erstellen Sie Ihre eigene Importdatei"
 
 #. translators: %s: The name of the current archive/institution.
-#: admin/admin-pages.php:239
+#: admin/admin-pages.php:220
 #, php-format
 msgid "This mapping is used for %s."
 msgstr "Diese Zuordnung wird für %s verwendet."
 
-#: admin/admin-pages.php:241
+#: admin/admin-pages.php:222
 msgid "This functionality allows users to map collected data fields to their own database structure for seamless import. By defining a custom mapping, each data point can be assigned to a specific column name that matches the target schema. For example, a creation date field can be mapped to a designated column in the users's database."
 msgstr "Diese Funktion ermöglicht es Ihnen, erfasste Datenfelder Ihrer eigenen Datenbankstruktur für einen nahtlosen Import zuzuordnen. Durch die Definition einer benutzerdefinierten Zuordnung kann jeder Datenpunkt einem bestimmten Spaltennamen zugewiesen werden, der dem Zielschema entspricht. Beispielsweise kann ein Erstellungsdatum einer vorgesehenen Spalte in Ihrer Datenbank zugeordnet werden."
 
-#: admin/admin-pages.php:244
+#: admin/admin-pages.php:225
 msgid "The system then generates a CSV file based on this mapping. Each column in the exported file uses the user-defined column names, and the corresponding values are placed accordingly, ensuring compatibility with the intended database structure and simplifying the import process. Please use the \"order\" field in the form according your database schema. Otherwise the import may fail! Each number may only appear once."
 msgstr "Das System erzeugt anschließend auf Basis dieser Zuordnung eine CSV-Datei. Jede Spalte in der exportierten Datei verwendet die von Ihnen definierten Spaltennamen, und die entsprechenden Werte werden entsprechend zugewiesen. Dies gewährleistet die Kompatibilität mit der vorgesehenen Datenbankstruktur und vereinfacht den Importprozess. Bitte verwenden Sie das Feld „Reihenfolge“ im Formular entsprechend Ihrem Datenbankschema. Andernfalls kann der Import fehlschlagen! Jede Nummer darf nur einmal vergeben werden."
 
-#: admin/admin-pages.php:257
+#: admin/admin-pages.php:238
 msgid "Internal identifier"
 msgstr "Interne Kennung"
 
-#: admin/admin-pages.php:258
+#: admin/admin-pages.php:239
 msgid "Mapped version"
 msgstr "Zugeordnete Version"
 
-#: admin/admin-pages.php:259
-#: admin/admin-pages.php:283
-#: admin/admin-pages.php:307
-#: admin/admin-pages.php:346
-#: admin/admin-pages.php:347
-#: admin/admin-pages.php:447
-#: admin/admin-pages.php:450
+#: admin/admin-pages.php:240
+#: admin/admin-pages.php:264
+#: admin/admin-pages.php:288
+#: admin/admin-pages.php:327
+#: admin/admin-pages.php:328
+#: admin/admin-pages.php:428
+#: admin/admin-pages.php:431
 #: admin/create-mapping-for-import.class.php:578
 msgid "Order"
 msgstr "Reihenfolge"
 
-#: admin/admin-pages.php:273
+#: admin/admin-pages.php:254
 msgid "Transform the date to a specific format"
 msgstr "Datum in ein bestimmtes Format umwandeln"
 
-#: admin/admin-pages.php:293
+#: admin/admin-pages.php:274
 msgid "Set additional columns"
 msgstr "Zusätzliche Spalten festlegen"
 
-#: admin/admin-pages.php:295
+#: admin/admin-pages.php:276
 msgid "Add Input"
 msgstr "Eingabe hinzufügen"
 
-#: admin/admin-pages.php:299
+#: admin/admin-pages.php:280
 msgid "The input fields below are intended for defining custom column assignments. Users can specify a column name and assign a fixed value to it. These column-value pairs are applied consistently across all generated files, meaning each export will include these predefined values exactly as configured. This is particularly useful for adding static metadata or required fields that must be present in every import file. Please use the \"order\" field in the form according your database schema. Otherwise the import may fail! Each number may only appear once."
 msgstr "Die untenstehenden Eingabefelder dienen zur Definition benutzerdefinierter Spaltenzuweisungen. Sie können einen Spaltennamen festlegen und diesem einen festen Wert zuweisen. Diese Spalten-Wert-Paare werden konsistent auf alle generierten Dateien angewendet, sodass jeder Export diese vordefinierten Werte genau wie konfiguriert enthält. Dies ist besonders nützlich für das Hinzufügen statischer Metadaten oder erforderlicher Felder, die in jeder Importdatei vorhanden sein müssen. Bitte verwenden Sie das Feld „Reihenfolge“ im Formular entsprechend Ihrem Datenbankschema. Andernfalls kann der Import fehlschlagen! Jede Nummer darf nur einmal vergeben werden."
 
-#: admin/admin-pages.php:305
-#: admin/admin-pages.php:338
-#: admin/admin-pages.php:339
-#: admin/admin-pages.php:430
-#: admin/admin-pages.php:433
+#: admin/admin-pages.php:286
+#: admin/admin-pages.php:319
+#: admin/admin-pages.php:320
+#: admin/admin-pages.php:411
+#: admin/admin-pages.php:414
 #: admin/create-mapping-for-import.class.php:574
 msgid "Column name"
 msgstr "Spaltenname"
 
-#: admin/admin-pages.php:306
-#: admin/admin-pages.php:342
-#: admin/admin-pages.php:343
-#: admin/admin-pages.php:439
-#: admin/admin-pages.php:442
+#: admin/admin-pages.php:287
+#: admin/admin-pages.php:323
+#: admin/admin-pages.php:324
+#: admin/admin-pages.php:420
+#: admin/admin-pages.php:423
 #: admin/create-mapping-for-import.class.php:576
 msgid "Column value"
 msgstr "Spaltenwert"
 
-#: admin/admin-pages.php:308
+#: admin/admin-pages.php:289
 msgid "Actions"
 msgstr "Aktionen"
 
-#: admin/admin-pages.php:331
-#: admin/admin-pages.php:461
+#: admin/admin-pages.php:312
+#: admin/admin-pages.php:442
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -2505,6 +2537,7 @@ msgid "Identification"
 msgstr "Identifikation"
 
 #: admin/create-mapping-for-import.class.php:82
+#: admin/delegated-access-list.class.php:104
 msgid "Created at"
 msgstr "Erstellt am"
 
@@ -2581,12 +2614,12 @@ msgid "Error while creating the SIP file for %1$s. User-ID: %2$d. Error message:
 msgstr "Fehler beim Erstellen der SIP-Datei für %1$s. Benutzer-ID: %2$d. Fehlermeldung: %3$d"
 
 #. translators: %s: Path to the file, which was not closed properly.
-#: inc/form-validation/create-sip.class.php:857
+#: inc/form-validation/create-sip.class.php:861
 #, php-format
 msgid "The file import.csv was not closed properly. Please check %s"
 msgstr "Die Datei import.csv wurde nicht korrekt geschlossen. Bitte überprüfen Sie %s"
 
-#: inc/form-validation/create-sip.class.php:1089
+#: inc/form-validation/create-sip.class.php:1093
 msgid "No malware scan while SIP creation."
 msgstr "Kein Malware-Scan während der SIP-Erstellung."
 
@@ -2597,6 +2630,7 @@ msgid "Invalid input. Please check %s."
 msgstr "Ungültige Eingabe. Bitte überprüfen Sie %s."
 
 #. translators: %s: Path to the file.
+#: inc/file-upload-helper.class.php:170
 #: inc/form-validation/sip-archival-upload.class.php:100
 #, php-format
 msgid "Permissions for the uploaded file %s were not set correctly."
@@ -2630,31 +2664,31 @@ msgstr "Datei entfernen"
 msgid "You can not upload any more files."
 msgstr "Sie können keine weiteren Dateien hochladen."
 
-#: admin/admin-pages.php:357
+#: admin/admin-pages.php:338
 msgid "Configuration"
 msgstr "Konfiguration"
 
-#: admin/admin-pages.php:360
+#: admin/admin-pages.php:341
 msgid "Use the input fields below to further configure your SIP files. This ensures, for example, that the CSV files created can be processed on your system."
 msgstr "Verwenden Sie die untenstehenden Eingabefelder, um Ihre SIP-Dateien weiter zu konfigurieren. Dadurch wird beispielsweise sichergestellt, dass die erstellten CSV-Dateien auf Ihrem System verarbeitet werden können."
 
-#: admin/admin-pages.php:366
+#: admin/admin-pages.php:347
 msgid "Target operating system"
 msgstr "Zielbetriebssystem"
 
-#: admin/admin-pages.php:369
+#: admin/admin-pages.php:350
 msgid "On which operating system will the downloaded data be processed?"
 msgstr "Auf welchem Betriebssystem sollen die heruntergeladenen Daten verarbeitet werden?"
 
-#: admin/admin-pages.php:373
+#: admin/admin-pages.php:354
 msgid "Delimiter for CSV files"
 msgstr "Trennzeichen für CSV-Dateien"
 
-#: admin/admin-pages.php:376
+#: admin/admin-pages.php:357
 msgid "This delimiter is used within the SIP in every CSV file."
 msgstr "Dieses Trennzeichen wird innerhalb der SIPs in jeder CSV-Datei verwendet."
 
-#: admin/admin-pages.php:380
+#: admin/admin-pages.php:361
 msgid "Path where the files will be stored"
 msgstr "Pfad, in dem die Dateien gespeichert werden"
 
@@ -2683,13 +2717,13 @@ msgid "The SIP folder for ID %d was not created as zip."
 msgstr "Der SIP-Ordner für die ID %d wurde nicht als ZIP-Datei erstellt."
 
 #. translators: %s: Path to the file, which was not closed properly.
-#: inc/form-validation/create-sip.class.php:900
+#: inc/form-validation/create-sip.class.php:904
 #, php-format
 msgid "The file names.csv was not closed properly. Please check %s"
 msgstr "Die Datei names.csv wurde nicht ordnungsgemäß geschlossen. Bitte überprüfen Sie %s."
 
 #. translators: %s: Path to the file, which was not closed properly.
-#: inc/form-validation/create-sip.class.php:937
+#: inc/form-validation/create-sip.class.php:941
 #, php-format
 msgid "The file file_list.csv was not closed properly. Please check %s"
 msgstr "Die Datei file_list.csv wurde nicht ordnungsgemäß geschlossen. Bitte überprüfen Sie %s."
@@ -2712,26 +2746,554 @@ msgstr "Die Datei %1$s wurde nicht im Ornder %2$s des Benutzers %3$s gefunden."
 msgid "ClamAV: cannot scan the file because the module socket_create is missing. File was %s."
 msgstr "ClamAV: Die Datei %s konnte nicht überprüft werden, weil das PHP-Modul socket_create fehlt."
 
-#: template-parts/content-sip-form.php:113
+#: template-parts/content-sip-form.php:117
 msgid "Originator first name"
 msgstr "Urheber*in Vorname"
 
-#: template-parts/content-sip-form.php:117
+#: template-parts/content-sip-form.php:121
 msgid "If you are not the originator (creator) of the uploaded file, please enter the first name of the originator here. This may be a person, institution, or organization and is used for proper attribution of rights."
 msgstr "Wenn Sie nicht Urheber*in (Ersteller) der hochgeladenen Datei sind, geben Sie hier bitte den Vornamen des Urhebers an. Dies kann eine Person, eine Institution oder eine Organisation sein und dient der korrekten Rechtezuordnung."
 
-#: template-parts/content-sip-form.php:122
+#: template-parts/content-sip-form.php:126
 msgid "Originator last name"
 msgstr "Urheber*in Nachname"
 
-#: template-parts/content-sip-form.php:126
+#: template-parts/content-sip-form.php:130
 msgid "If you are not the originator (creator) of the uploaded file, please enter the last name of the originator here. This may be a person, institution, or organization and is used for proper attribution of rights."
 msgstr "Wenn Sie nicht Urheber*in (Ersteller) der hochgeladenen Datei sind, geben Sie hier bitte den Nachnamen des Urhebers an. Dies kann eine Person, eine Institution oder eine Organisation sein und dient der korrekten Rechtezuordnung."
 
-#: template-parts/content-sip-form.php:164
+#: template-parts/content-sip-form.php:169
 msgid "End date/Time (for a precise time period)"
 msgstr "Enddatum/-uhrzeit (Für einen genauen Zeitpunkt)"
 
-#: template-parts/content-sip-form.php:168
+#: template-parts/content-sip-form.php:174
 msgid "Enter the end date and, if applicable, the time when the uploaded files were created. This refers to the creation time of the content, not the upload date."
 msgstr "Geben Sie das Enddatum und - falls zutreffend - die Uhrzeit an, zu der die hochgeladenen Dateien erstellt wurden. Dies bezieht sich auf den Erstellungszeitpunkt des Inhalts, nicht auf das Upload-Datum."
+
+#: admin/admin-pages.php:49
+#: admin/admin-pages.php:50
+#: admin/admin-pages.php:466
+#: inc/form-validation/delegated-access.class.php:572
+msgid "Delegated access"
+msgstr "Bevollmächtigungen"
+
+#: admin/delegated-access-list.class.php:86
+msgid "Power of attorney entry"
+msgstr "Vollmachtseintrag"
+
+#: admin/delegated-access-list.class.php:87
+msgid "Power of attorney entries"
+msgstr "Vollmachtseinträge"
+
+#: admin/delegated-access-list.class.php:95
+msgid "ID"
+msgstr "ID"
+
+#: admin/delegated-access-list.class.php:97
+msgid "Contact person/Organization"
+msgstr "Ansprechperson/Organisation"
+
+#: admin/delegated-access-list.class.php:101
+msgid "Valid from"
+msgstr "Gültig ab"
+
+#: admin/delegated-access-list.class.php:102
+#: admin/delegated-access-list.class.php:114
+#: inc/form-validation/delegated-access.class.php:851
+#: inc/form-validation/delegated-access.class.php:906
+msgid "Valid until"
+msgstr "Gültig bis"
+
+#: admin/delegated-access-list.class.php:103
+msgid "Revoked at"
+msgstr "Widerrufen am"
+
+#: admin/delegated-access-list.class.php:105
+msgid "Updated at"
+msgstr "Aktualisiert am"
+
+#: admin/delegated-access-list.class.php:181
+msgid "Deleted user"
+msgstr "Gelöschter Benutzer"
+
+#: admin/delegated-access-list.class.php:196
+msgid "sha256:"
+msgstr "sha256:"
+
+#: admin/delegated-access-list.class.php:352
+msgid "Revoke"
+msgstr "Widerrufen"
+
+#: admin/delegated-access-list.class.php:353
+msgid "Activate"
+msgstr "Aktivieren"
+
+#. translators: %d: ID of a row in the database.
+#: admin/delegated-access-list.class.php:414
+#, php-format
+msgid "We are facing problems changing the status of the row with the id %d. Please try again."
+msgstr "Beim Ändern des Status des Tabelleneintrags mit der ID %d ist ein Problem aufgetreten. Bitte versuchen Sie es erneut."
+
+#. translators: %d: ID of a row in the database.
+#: admin/delegated-access-list.class.php:420
+#, php-format
+msgid "There were no changes on the row with the id %d."
+msgstr "Der Tabelleneintrag mit der ID %d wurde nicht geändert."
+
+#: admin/delegated-access-list.class.php:429
+msgid "We could not validate the changed rows. Please try again."
+msgstr "Die geänderten Tabelleneinträge konnten nicht validiert werden. Bitte versuchen Sie es erneut."
+
+#. translators: %d: ID of a row in the database.
+#: admin/delegated-access-list.class.php:436
+#, php-format
+msgid "We could not find the changed entry with the ID %d in our database. Please try again."
+msgstr "Der geänderte Eintrag mit der ID %d konnte in unserer Datenbank nicht gefunden werden. Bitte versuchen Sie es erneut."
+
+#. translators: %d: ID of a row in the database.
+#: admin/delegated-access-list.class.php:441
+#, php-format
+msgid "The requested table row with the id %d was changed."
+msgstr "Der angeforderte Tabelleneintrag mit der ID %d wurde geändert."
+
+#: admin/delegated-access-list.class.php:483
+msgid "No Table-ID submitted."
+msgstr "Es wurde keine Tabellen-ID übermittelt."
+
+#. translators: %d: User-ID.
+#: admin/delegated-access-list.class.php:490
+#, php-format
+msgid "The user with the ID %d was not informed about the change. Check the database if this user still exists."
+msgstr "Der Benutzer mit der ID %d wurde nicht über die Änderung informiert. Bitte prüfen Sie in der Datenbank, ob dieser Benutzer noch existiert."
+
+#: admin/delegated-access-list.class.php:498
+msgid "activated"
+msgstr "aktiviert"
+
+#: admin/delegated-access-list.class.php:500
+#: inc/db/delegated-access.php:203
+msgid "revoked"
+msgstr "widerrufen"
+
+#. translators: %1$s: Name of an organization or a natural person. %2$s: the action that was performed - either activated or revoked.
+#: admin/delegated-access-list.class.php:504
+#, php-format
+msgid "Your delegated access entry for %1$s was %2$s."
+msgstr "Ihre Bevollmächtigung für %1$s wurde %2$s."
+
+#. translators: %s: Title of the website.
+#: admin/delegated-access-list.class.php:506
+#, php-format
+msgid "Update about your delegated access entry on %s"
+msgstr "Aktualisierung zu Ihrer Bevollmächtigung für %s"
+
+#. translators: %1$s: Name of the user. %2$s: Name of an organization or a natural person.
+#: admin/delegated-access-list.class.php:511
+#, php-format
+msgid "An error occurred while sending a mail to %1$s. The user was not informed about the change on their entry for %2$s."
+msgstr "Beim Senden einer E-Mail an %1$s ist ein Fehler aufgetreten. Der Benutzer wurde nicht über die Änderung seines Eintrags für %2$s informiert."
+
+#. translators: %1$s: Name of the user. %2$s: Name of an organization or a natural person.
+#: admin/delegated-access-list.class.php:516
+#, php-format
+msgid "The user %1$s was informed about the change on their entry for %2$s."
+msgstr "Der Benutzer %1$s wurde über die Änderung seines Eintrags für %2$s informiert."
+
+#: admin/sip-options.php:34
+msgid "Delegated Access"
+msgstr "Bevollmächtigungen"
+
+#: admin/sip-options.php:329
+msgid "Right Transfer Text for legal entities"
+msgstr "Text zur Rechteübertragung für juristische Personen"
+
+#: admin/sip-options.php:332
+msgid "Right Transfer Text for natural person"
+msgstr "Text zur Rechteübertragung für natürliche Personen"
+
+#: admin/sip-options.php:340
+msgid "Letter of attorney (Draft - legal entity)"
+msgstr "Vollmacht (Entwurf – juristische Person)"
+
+#: admin/sip-options.php:342
+msgid "Letter of attorney (Draft - natural person)"
+msgstr "Vollmacht (Entwurf – natürliche Person)"
+
+#: inc/archival-cpt.php:311
+#: template-parts/content-archival.php:91
+#: template-parts/content-sip-form.php:88
+msgid "Power of attorney"
+msgstr "Vollmacht"
+
+#: inc/file-upload-helper.class.php:13
+msgid "Uploaded file must not be empty."
+msgstr "Die hochgeladene Datei darf nicht leer sein."
+
+#: inc/file-upload-helper.class.php:19
+msgid "No quarantine folder available. No uploads permitted."
+msgstr "Es ist kein Quarantäneordner verfügbar. Datei-Uploads sind nicht zulässig."
+
+#. translators: %s: Path to the quarantine folder for uploads.
+#: inc/file-upload-helper.class.php:55
+#, php-format
+msgid "Quarantine folder was not created: no write permission for folder %s"
+msgstr "Der Quarantäneordner wurde nicht erstellt: Keine Schreibberechtigung für den Ordner %s."
+
+#: inc/file-upload-helper.class.php:111
+msgid "Uploaded file not found."
+msgstr "Die hochgeladene Datei wurde nicht gefunden."
+
+#: inc/file-upload-helper.class.php:134
+msgid "Could not determine file type."
+msgstr "Der Dateityp konnte nicht ermittelt werden."
+
+#. translators: %s: Path to the file.
+#: inc/file-upload-helper.class.php:160
+#: inc/file-upload-helper.class.php:209
+#, php-format
+msgid "File %s not moved to expected destination."
+msgstr "Die Datei %s wurde nicht an den vorgesehenen Zielort verschoben."
+
+#: inc/file-upload-helper.class.php:189
+msgid "Malware scanner aborted with exception."
+msgstr "Der Malware-Scan wurde aufgrund eines Fehlers abgebrochen."
+
+#: inc/file-upload-helper.class.php:198
+msgid "Upload directory could not be created"
+msgstr "Das Upload-Verzeichnis konnte nicht erstellt werden."
+
+#: inc/file-upload-helper.class.php:219
+msgid "Invalid file type."
+msgstr "Ungültiger Dateityp."
+
+#. translators: %d: User-ID.
+#: inc/form-validation/delegated-access.class.php:30
+#, php-format
+msgid "Could not create the users documents folder. Aborting. User-ID: %d"
+msgstr "Der Dokumentenordner des Benutzers konnte nicht erstellt werden. Vorgang abgebrochen. Benutzer-ID: %d"
+
+#. translators: %s: Path to the users uploads folder.
+#: inc/form-validation/delegated-access.class.php:46
+#, php-format
+msgid "Uploads folder was not created: no write permission for folder %s"
+msgstr "Der Upload-Ordner wurde nicht erstellt: Keine Schreibberechtigung für den Ordner %s."
+
+#: inc/form-validation/delegated-access.class.php:85
+msgid "We encountered problems processing your data. Please try again."
+msgstr "Bei der Verarbeitung Ihrer Daten ist ein Problem aufgetreten. Bitte versuchen Sie es erneut."
+
+#: inc/form-validation/delegated-access.class.php:101
+#: inc/form-validation/delegated-access.class.php:110
+msgid "Your file could not be uploaded. Please try again."
+msgstr "Ihre Datei konnte nicht hochgeladen werden. Bitte versuchen Sie es erneut."
+
+#: inc/form-validation/delegated-access.class.php:119
+msgid "We encountered problems saving your data. Please try again."
+msgstr "Beim Speichern Ihrer Daten ist ein Problem aufgetreten. Bitte versuchen Sie es erneut."
+
+#. translators: %d: User-ID.
+#: inc/form-validation/delegated-access.class.php:121
+#, php-format
+msgid "Data from the delegated access form were not saved for user %d!"
+msgstr "Die Daten aus dem Bevollmächtigungsformular wurden für den Benutzer %d nicht gespeichert!"
+
+#: inc/form-validation/delegated-access.class.php:127
+msgid "Your entry was saved successfully."
+msgstr "Ihr Eintrag wurde erfolgreich gespeichert."
+
+#: inc/form-validation/delegated-access.class.php:594
+msgid "Person type"
+msgstr "Personenart"
+
+#: inc/form-validation/delegated-access.class.php:601
+msgid "Legal entity"
+msgstr "Juristische Person"
+
+#: inc/form-validation/delegated-access.class.php:606
+msgid "Natural person"
+msgstr "Natürliche Person"
+
+#: inc/form-validation/delegated-access.class.php:613
+msgid "Organization name"
+msgstr "Name der Organisation"
+
+#: inc/form-validation/delegated-access.class.php:619
+#: inc/form-validation/delegated-access.class.php:846
+#: inc/form-validation/delegated-access.class.php:857
+msgid "Organization"
+msgstr "Organisation"
+
+#: inc/form-validation/delegated-access.class.php:627
+msgid "ZVR/FN-Number"
+msgstr "ZVR-/Firmenbuchnummer"
+
+#: inc/form-validation/delegated-access.class.php:633
+msgid "370412512"
+msgstr "370412512"
+
+#: inc/form-validation/delegated-access.class.php:672
+#: inc/form-validation/delegated-access.class.php:847
+#: inc/form-validation/delegated-access.class.php:867
+msgid "Contact person"
+msgstr "Ansprechperson"
+
+#: inc/form-validation/delegated-access.class.php:675
+msgid "Role in organization"
+msgstr "Funktion in der Organisation"
+
+#: inc/form-validation/delegated-access.class.php:681
+msgid "Member"
+msgstr "Mitglied"
+
+#: inc/form-validation/delegated-access.class.php:700
+#: inc/form-validation/delegated-access.class.php:705
+msgid "Last name"
+msgstr "Nachname"
+
+#: inc/form-validation/delegated-access.class.php:712
+#: inc/form-validation/delegated-access.class.php:717
+msgid "Email"
+msgstr "E-Mail-Adresse"
+
+#: inc/form-validation/delegated-access.class.php:732
+msgid "08.07.1977"
+msgstr "08.07.1977"
+
+#: inc/form-validation/delegated-access.class.php:740
+msgid "File upload"
+msgstr "Datei-Upload"
+
+#: inc/form-validation/delegated-access.class.php:743
+msgid "Letter of attorney"
+msgstr "Vollmacht"
+
+#. translators: %s: Link to a draft of a letter of attorney.
+#: inc/form-validation/delegated-access.class.php:758
+#, php-format
+msgid "Take a look at our drafts for a letter of attorney for %s."
+msgstr "Sehen Sie sich unsere Vollmachtsentwürfe für %s an."
+
+#: inc/form-validation/delegated-access.class.php:842
+msgid "Entries"
+msgstr "Einträge"
+
+#. translators: %s: the actual ZVR/FN-Number.
+#: inc/form-validation/delegated-access.class.php:861
+#, php-format
+msgid "ZVR/FN-Number: %s"
+msgstr "ZVR-/Firmenbuchnummer: %s"
+
+#: inc/form-validation/delegated-access.class.php:863
+msgid "N/A"
+msgstr "Nicht verfügbar"
+
+#: inc/form-validation/delegated-access.class.php:967
+msgid "legal entities"
+msgstr "juristische Personen"
+
+#: inc/db/delegated-access.php:217
+#: inc/form-validation/delegated-access.class.php:972
+msgid "natural person"
+msgstr "natürliche Person"
+
+#: inc/form-validation/delegated-access.class.php:975
+msgid "or"
+msgstr "oder"
+
+#: inc/form-validation/delegated-access.class.php:1076
+msgid "The selected delegated access entry could not be revoked. Please try again."
+msgstr "Die ausgewählte Bevollmächtigung konnte nicht widerrufen werden. Bitte versuchen Sie es erneut."
+
+#. translators: %s: ID of the entry in question.
+#: inc/form-validation/delegated-access.class.php:1078
+#, php-format
+msgid "The selected delegated access entry could not be revoked. Check %d"
+msgstr "Die ausgewählte Bevollmächtigung konnte nicht widerrufen werden. Bitte überprüfen Sie den Eintrag %d."
+
+#: inc/form-validation/delegated-access.class.php:1082
+msgid "The selected delegated access entry was revoked."
+msgstr "Die ausgewählte Bevollmächtigung wurde widerrufen."
+
+#: inc/malware-scan-helper.class.php:14
+msgid "Malware scan with ClamAV not enabled. Aborting."
+msgstr "Der Malware-Scan mit ClamAV ist nicht aktiviert. Vorgang abgebrochen."
+
+#: inc/malware-scan-helper.class.php:18
+msgid "ClamAV: cannot connect because the module socket_create is missing. Aborting."
+msgstr "ClamAV: Es kann keine Verbindung hergestellt werden, da das Modul socket_create fehlt. Vorgang abgebrochen."
+
+#: inc/malware-scan-helper.class.php:25
+msgid "ClamAV is not configured correctly. Aborting."
+msgstr "ClamAV ist nicht korrekt konfiguriert. Vorgang abgebrochen."
+
+#: inc/malware-scan-helper.class.php:36
+msgid "File path must not be empty. Aborting."
+msgstr "Der Dateipfad darf nicht leer sein. Vorgang abgebrochen."
+
+#: inc/malware-scan-helper.class.php:39
+msgid "File not found. Aborting."
+msgstr "Die Datei wurde nicht gefunden. Vorgang abgebrochen."
+
+#: inc/rest-routes/delegated-access-route.class.php:12
+msgid "Rest permission check: user not logged in."
+msgstr "REST-Berechtigungsprüfung: Der Benutzer ist nicht angemeldet."
+
+#: inc/rest-routes/delegated-access-route.class.php:17
+msgid "Rest permission check: nonce check failed."
+msgstr "REST-Berechtigungsprüfung: Die Nonce-Prüfung ist fehlgeschlagen."
+
+#: inc/rest-routes/delegated-access-route.class.php:23
+msgid "Rest permission check: no entry found."
+msgstr "REST-Berechtigungsprüfung: Kein Eintrag gefunden."
+
+#: inc/rest-routes/delegated-access-route.class.php:29
+msgid "Rest permission check: user is not allowed to view this entry."
+msgstr "REST-Berechtigungsprüfung: Der Benutzer ist nicht berechtigt, diesen Eintrag anzuzeigen."
+
+#: inc/rest-routes/delegated-access-route.class.php:40
+msgid "Rest callback: no file found"
+msgstr "REST-Callback: Keine Datei gefunden."
+
+#: inc/rest-routes/delegated-access-route.class.php:41
+msgid "File not found."
+msgstr "Datei nicht gefunden."
+
+#: inc/rest-routes/delegated-access-route.class.php:46
+msgid "Rest callback: Unable to determine file size."
+msgstr "REST-Callback: Die Dateigröße konnte nicht ermittelt werden."
+
+#: inc/rest-routes/delegated-access-route.class.php:47
+msgid "Unable to determine file size."
+msgstr "Die Dateigröße konnte nicht ermittelt werden."
+
+#. translators: %s: automated message from the system.
+#: inc/rest-routes/delegated-access-route.class.php:57
+#: inc/rest-routes/delegated-access-route.class.php:62
+#, php-format
+msgid "Rest callback: %s"
+msgstr "REST-Callback: %s"
+
+#: template-parts/content-sip-form.php:95
+msgid "None"
+msgstr "Keine"
+
+#: template-parts/content-sip-form.php:110
+msgid "Select an organization or a person for whom you are submitting these files."
+msgstr "Wählen Sie eine Organisation oder Person aus, in deren Namen Sie diese Dateien einreichen"
+
+#. translators: %1$s: Username. %2$s: Name of an other user. %3$s: URL of the current website.
+#: inc/form-validation/delegated-access.class.php:143
+#, php-format
+msgid ""
+"Dear %1$s,\n"
+"\n"
+"we would like to inform you that %2$s has uploaded a power of attorney in your name to %3$s.\n"
+"\n"
+"If you have authorized the person named to submit documents on your behalf, no further action is required.\n"
+"\n"
+"If you have not granted power of attorney to the person named, please contact us immediately. This will allow us to review the matter and take appropriate action if necessary.\n"
+"\n"
+"Thank you for your cooperation."
+msgstr ""
+"Guten Tag %1$s,\n"
+"\n"
+"wir möchten Sie darüber informieren, dass %2$s eine Vollmacht in Ihrem Namen auf %3$s hochgeladen hat.\n"
+"\n"
+"Falls Sie die genannte Person zur Einreichung bevollmächtigt haben, ist keine weitere Atktion erforderlich.\n"
+"\n"
+"Sollten Sie keine Vollmacht zur Einreichung erteilt haben, bitten wir Sie, sich umgehend mit uns in Verbindung zu setzen. So können wir den Vorgang prüfen und gegebenenfalls geeignete Maßnahmen ergreifen.\n"
+"\n"
+"Vielen Dank für Ihre Unterstützung."
+
+#. translators: %1$s: Username. %2$s: Name of an other user. %3$s: URL to the admin page.
+#: inc/form-validation/delegated-access.class.php:182
+#, php-format
+msgid ""
+"The user %1$s has uploaded a new power of attorney in the name of %2$s.\n"
+"\n"
+"The power of attorney is already active. Please verify it on %3$s."
+msgstr ""
+"Der Benutzer %1$s hat eine neue Vollmacht im Namen von %2$s hochgeladen.\n"
+"\n"
+"Die Vollmacht ist bereits aktiv. Sie können diese Vollmacht unter %3$s kontrollieren."
+
+#. translators: %1$s: Username. %2$s: Name of an other user. %3$s: URL of the current website.
+#: inc/form-validation/sip-upload-form-validation.class.php:311
+#, php-format
+msgid ""
+"Dear %1$s,\n"
+"\n"
+"we would like to inform you that %2$s has submitted new files on your behalf to %3$s.\n"
+"\n"
+"If you have authorized the person named to submit documents on your behalf, no further action is required.\n"
+"\n"
+"If you have not granted power of attorney to the person named, please contact us immediately. This will allow us to review the matter and take appropriate action if necessary.\n"
+"\n"
+"Thank you for your cooperation."
+msgstr ""
+"Guten Tag %1$s,\n"
+"\n"
+"wir möchten Sie darüber informieren, dass %2$s eine digitale Abgabe in Ihrem Namen auf %3$s hochgeladen hat.\n"
+"\n"
+"Falls Sie die genannte Person zur Einreichung bevollmächtigt haben, ist keine weitere Atktion erforderlich.\n"
+"\n"
+"Sollten Sie keine Vollmacht zur Einreichung erteilt haben, bitten wir Sie, sich umgehend mit uns in Verbindung zu setzen. So können wir den Vorgang prüfen und gegebenenfalls geeignete Maßnahmen ergreifen.\n"
+"\n"
+"Vielen Dank für Ihre Unterstützung."
+
+#: admin/sip-options.php:330
+#: admin/sip-options.php:333
+msgid ""
+"Defines the text displayed to users regarding the transfer of rights.\n"
+"The content should provide information about the donation agreement between the users, the rights holder and the website and clearly explain the legal terms of the transfer."
+msgstr ""
+"Legt den Text fest, der den Nutzern im Zusammenhang mit der Rechteübertragung angezeigt wird.\n"
+"Der Inhalt sollte Informationen über den Schenkungsvertrag zwischen den Nutzern und der Website enthalten und die rechtlichen Bedingungen der Übertragung klar erläutern."
+
+#: inc/cron-job-helper.php:37
+msgid "WP-Cron: Error updating delegated access status."
+msgstr "WP-Cron: Beim Aktualisieren der Status der Bevollmächtigungen ist ein Fehler aufgetreten."
+
+#: inc/db/delegated-access.php:202
+msgid "active"
+msgstr "aktiv"
+
+#: inc/db/delegated-access.php:204
+msgid "expired"
+msgstr "abgelaufen"
+
+#: inc/db/delegated-access.php:205
+msgid "rejected"
+msgstr "widerrufen"
+
+#: inc/db/delegated-access.php:216
+msgid "legal entity"
+msgstr "juristische Person"
+
+#: inc/file-upload-helper.class.php:137
+msgid "File upload looks okay."
+msgstr "Der Dateiupload scheint okay zu sein."
+
+#: inc/form-validation/delegated-access.class.php:152
+msgid "A power of attorney has been uploaded on your behalf"
+msgstr "Eine Vollmacht wurde in Ihrem Namen hochgeladen"
+
+#: inc/form-validation/delegated-access.class.php:185
+msgid "A new power of attorney has been uploaded"
+msgstr "Eine nue Vollmacht wurde hochgeladen"
+
+#: inc/form-validation/delegated-access.class.php:750
+msgid "Only PDF files are supported for upload."
+msgstr "Zum Hochladen werden ausschließlich PDF-Dateien unterstützt."
+
+#: inc/form-validation/sip-upload-form-validation.class.php:320
+msgid "A power of attorney was used to submit new files"
+msgstr "Eine Vollmacht wurde verwendet, um neue Dateien hochzuladen"
+
+#: inc/malware-scan-helper.class.php:67
+msgid "ClamAV: malware detected"
+msgstr "ClamAV: Malware erkannt"
+
+#: inc/malware-scan-helper.class.php:70
+msgid "ClamAV: no malware detected"
+msgstr "ClamAV: Keine Malware erkannt"

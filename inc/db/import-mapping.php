@@ -1,9 +1,9 @@
 <?php
-defined( 'ABSPATH' ) || exit;
+if (! defined('WPINC')) { die; }
 
 class Import_Mapping_DB_Table {
 	private const STARG_DB_TABLE_NAME           = 'starg_mapping_for_import';
-	private const STARG_DB_TABLE_VERSION        = 1;
+	private const STARG_DB_TABLE_VERSION        = 2;
 	private const STARG_TABLE_COL_ID            = 'id';
 	private const STARG_TABLE_COL_INST_ID       = 'institution_id';
 	private const STARG_TABLE_COL_MAPPING       = 'mapping';
@@ -29,8 +29,9 @@ class Import_Mapping_DB_Table {
 			" . self::STARG_TABLE_COL_VERSION . " INT unsigned NOT NULL,
 			" . self::STARG_TABLE_COL_CREATED_AT . " DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			" . self::STARG_TABLE_COL_UPDATED_AT . " DATETIME NOT NULL,
-			PRIMARY KEY (" . self::STARG_TABLE_COL_ID . ") ) ENGINE=InnoDB $charset_collate;
-		";
+			PRIMARY KEY (" . self::STARG_TABLE_COL_ID . "),
+			KEY institution_version (" . self::STARG_TABLE_COL_INST_ID . ", " . self::STARG_TABLE_COL_VERSION . ")
+		) ENGINE=InnoDB $charset_collate; ";
 
 		require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
 		dbDelta( $create_table_query );
@@ -66,7 +67,9 @@ class Import_Mapping_DB_Table {
 			" . self::STARG_TABLE_COL_VERSION . " INT unsigned NOT NULL,
 			" . self::STARG_TABLE_COL_CREATED_AT . " DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			" . self::STARG_TABLE_COL_UPDATED_AT . " DATETIME NOT NULL,
-			PRIMARY KEY (" . self::STARG_TABLE_COL_ID . ") ) ENGINE=InnoDB $charset_collate;";
+			PRIMARY KEY (" . self::STARG_TABLE_COL_ID . "),
+			KEY institution_version (" . self::STARG_TABLE_COL_INST_ID . ", " . self::STARG_TABLE_COL_VERSION . ")
+		) ENGINE=InnoDB $charset_collate; ";
 
 		require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
 		dbDelta($sql);

@@ -342,7 +342,7 @@ class Create_Sip extends Form_Validation {
 			}
 		} elseif ( $archival_area = get_post_meta($this->archival->ID, '_archival_area', true) ) {
 			$archival_area = json_decode( $archival_area, true );
-			$geo_coordinates = esc_attr( wp_json_encode( $archival_area['geometry']['coordinates'][0], JSON_PRETTY_PRINT ) );
+			$geo_coordinates = esc_attr( wp_json_encode( $archival_area['geometry']['coordinates'][0], JSON_NUMERIC_CHECK ) );
 		}
 
 		$blocking_time = '';
@@ -672,7 +672,7 @@ class Create_Sip extends Form_Validation {
 												$writer->text('Coordinates:' );
 											$writer->endElement(); // ead:head
 											$writer->startElement('ead:geogname');
-												$writer->text( esc_attr( json_encode($area->geometry->coordinates[0]) ) );
+												$writer->text( esc_attr( json_encode($area->geometry->coordinates[0], JSON_NUMERIC_CHECK) ) );
 											$writer->endElement(); // ead:geogname
 										}
 										foreach ( $this->sip_data['tags_array'] as $tag_name ) {
@@ -845,7 +845,7 @@ class Create_Sip extends Form_Validation {
 		$import_data_values = array();
 
 		foreach ( $import_data as $single_element ) {
-			$import_data_keys[]   = $single_element['key'];
+			$import_data_keys[]   = esc_attr( $single_element['key'] );
 			$import_data_values[] = esc_attr( $single_element['value'] );
 		}
 		$import_file = fopen( $this->sip_folder . 'import.csv', 'w' );
