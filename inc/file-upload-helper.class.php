@@ -13,7 +13,7 @@ class File_Upload_Helper {
 			throw new InvalidArgumentException( esc_html__( 'Uploaded file must not be empty.', 'sip' ) );
 		}
 
-		$this->quarantine_folder  = trailingslashit( wp_get_upload_dir()['basedir'] ) . STARG_SIP_PLUGIN_NAME . '/quarantine/';
+		$this->quarantine_folder  = starg_get_archival_upload_path() . 'quarantine/';
 		$quarantine_folder_exists = $this->maybe_create_quarantine_folder();
 		if ( ! $quarantine_folder_exists ) {
 			throw new Exception( esc_html__( 'No quarantine folder available. No uploads permitted.', 'sip' ) );
@@ -183,7 +183,7 @@ class File_Upload_Helper {
 				}
 			} catch( Throwable $e ) {
 				$logging = apply_filters( 'starg/logging', null );
-				if ( ! $logging instanceof Starg_Logging || ! $logging->error_logging_enabled ) {
+				if ( $logging instanceof Starg_Logging && $logging->error_logging_enabled ) {
 					$logging->create_log_entry( $e->getMessage() );
 				}
 				return array( 'success' => false, 'reason' => esc_html__( 'Malware scanner aborted with exception.', 'sip' ), 'file_path' => '', );

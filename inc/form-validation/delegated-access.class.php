@@ -22,7 +22,7 @@ class Delegated_Access extends Form_Validation {
 
 	function __construct() {
 		$this->user_id = get_current_user_id();
-		$this->user_documents_folder = trailingslashit(wp_get_upload_dir()['basedir']) . STARG_SIP_PLUGIN_NAME . '/documents/' . trailingslashit($this->user_id);
+		$this->user_documents_folder = starg_get_archival_upload_path() . 'documents/' . trailingslashit($this->user_id);
 
 		$folder_created = $this->maybe_create_user_documents_folder();
 		if (! $folder_created) {
@@ -94,16 +94,12 @@ class Delegated_Access extends Form_Validation {
 
 		try {
 			$letter_of_attorney_upload = new File_Upload_Helper($uploaded_letter_of_attorney, $supported_mime_types);
-			$file_check_result[]       = $letter_of_attorney_upload->init($this->user_documents_folder);
+			$file_check_result         = $letter_of_attorney_upload->init($this->user_documents_folder);
 
-			foreach ($file_check_result as $single_file_check) {
-				if (! isset($single_file_check['success']) || true !== $single_file_check['success']) {
-					$this->set_error_message(esc_attr__('Your file could not be uploaded. Please try again.', 'sip'));
-					$this->set_error_log_message($single_file_check['reason'], Log_Severity::Error);
-				}
-			}
+			if ( ! isset($file_check_result['success']) || true !== $file_check_result['success'] ) {
+				$this->set_error_message(esc_attr__('Your file could not be uploaded. Please try again.', 'sip'));
+				$this->set_error_log_message($file_check_result['reason'], Log_Severity::Error);
 
-			if (! empty($this->error_msg)) {
 				return false;
 			}
 		} catch (Throwable $exception) {

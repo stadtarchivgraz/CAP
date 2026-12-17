@@ -9,7 +9,7 @@
  Domain Path: /languages/
  Requires PHP: 8.1
  Requires at least: 6.0
- Used Libraries: php-clamav (https://github.com/appwrite/php-clamav), composer, dropzone (https://github.com/dropzone/dropzone/), carbon-fields (https://github.com/htmlburger/carbon-fields), getID3 (https://github.com/JamesHeinrich/getID3), pdf-to-image (https://github.com/spatie/pdf-to-image), htmltopdf (https://github.com/spipu/html2pdf), TCPDF (https://github.com/tecnickcom/TCPDF), Notification (https://bracketspace.com)
+ Used Libraries: php-clamav (https://github.com/appwrite/php-clamav), composer, dropzone (https://github.com/dropzone/dropzone/), carbon-fields (https://github.com/htmlburger/carbon-fields), getID3 (https://github.com/JamesHeinrich/getID3), pdf-to-image (https://github.com/spatie/pdf-to-image), htmltopdf (https://github.com/spipu/html2pdf), TCPDF (https://github.com/tecnickcom/TCPDF)
  */
 
 if (! defined('WPINC')) { die; }
